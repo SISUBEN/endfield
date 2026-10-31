@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>终末地工业 Endfield Industries Ltd.</title>
+  <meta name="description" content="终末地工业——塔卫二技术承包商，集成工业系统与协议传送技术的开发者。（《明日方舟：终末地》同人虚构企业网站）">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/endfield-industries.svg">
+  <link rel="stylesheet" href="css/corp.css">
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="utility mono">
+  <span>帝江号协议网络 · <b class="ok">● ONLINE</b></span>
+  <span class="utility__right">
+    <span id="utcClock">00:00:00 UTC</span>
+    <button class="lang" id="langBtn">中文 / EN</button>
+    <a class="terminal" href="login.html">员工终端 ▸</a>
+  </span>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="终末地工业 首页">
+    <span class="brand__mark"><img src="assets/endfield-industries.svg" alt=""></span>
+    <span class="brand__text"><b>终末地工业</b><small>ENDFIELD INDUSTRIES LTD.</small></span>
+  </a>
+  <nav class="nav__links" id="navLinks">
+    <a href="#about">关于我们</a>
+    <a href="#solutions">业务与技术</a>
+    <a href="#organization">组织架构</a>
+    <a href="#people">人员名录</a>
+    <a href="#partners">合作伙伴</a>
+    <a href="#newsroom">新闻中心</a>
+    <a href="#careers">加入我们</a>
+  </nav>
+  <a href="#contact" class="nav__cta">联系我们</a>
+  <button class="burger" id="burger" aria-label="菜单"><i></i><i></i></button>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto"></video>
+    <div class="hero__shade"></div>
+    <div class="hero__inner">
+      <p class="eyebrow mono">ENDFIELD INDUSTRIES · TALOS-II</p>
+      <h1>开拓塔卫二，<br>从一条产线开始。</h1>
+      <p class="hero__lead">终末地工业是塔卫二著名的技术承包商之一。我们以协议源石与集成工业系统，在远离文明环带的荒野上建立完整的能源与技术生产线。</p>
+      <div class="hero__cta">
+        <a href="#solutions" class="btn btn--y"><span>了解我们的技术</span><i>→</i></a>
+        <a href="#careers" class="btn btn--line"><span>加入终末地</span><i>→</i></a>
+      </div>
+    </div>
+    <div class="hero__meta mono">
+      <span>REEL // 塔卫二：一号简报</span>
+      <span>DIJIANG · GEOSTATIONARY</span>
+    </div>
+  </section>
+
+  <section class="facts" id="facts"></section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="block" id="about">
+    <header class="block__head">
+      <span class="block__no mono">01 / ABOUT</span>
+      <h2>关于我们</h2>
+    </header>
+    <div class="about">
+      <div class="about__intro">
+        <p class="big">欢迎来到塔卫二，欢迎来到终末地工业。</p>
+        <p>这是一个天灾横行，危机遍地的世界。曾经的开拓者们已经在多年的拼搏下站稳了脚跟，高墙庇护下的聚居地与移动城市构建了文明的新根基。但在远离城市建设环带区的未开发地，延展到天际的荒野与无人区依然等待着开拓与探索。</p>
+        <p>源石发动机在荒野上轰鸣，全自动建造设备有条不紊地工作，崭新的集成工业生产线正在部署。终末地工业的专业人员正在开拓这个世界，回收失落的技术，探寻埋藏在荒芜废墟下的秘密。</p>
+        <figure class="about__quote">
+          <blockquote>“这个职位是因为佩丽卡才存在，别搞错了先后顺序。”</blockquote>
+          <figcaption class="mono">—— M3，关于“监督”一职</figcaption>
+        </figure>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <!-- ============ SOLUTIONS ============ -->
+  <section class="block block--dark" id="solutions">
+    <header class="block__head">
+      <span class="block__no mono">02 / SOLUTIONS</span>
+      <h2>业务与技术</h2>
+      <p class="block__desc">在荒地上建立完整的能源与技术生产线，是终末地工业现阶段的重点工作目标。</p>
+    </header>
+    <div class="solutions">
+      <div class="solutions__viz">
+        <svg viewBox="0 0 640 360" id="factory">
+          <defs>
+            <pattern id="belt" width="20" height="20" patternUnits="userSpaceOnUse">
+              <rect width="20" height="20" fill="#2a2a2a"/><path d="M0 0 10 10 0 20" stroke="#444" stroke-width="3" fill="none"/>
+            </pattern>
+          </defs>
+          <g class="grid-lines"></g>
+          <rect x="40" y="160" width="560" height="28" fill="url(#belt)"/>
+          <rect x="300" y="60" width="28" height="100" fill="url(#belt)"/>
+          <g>
+            <g transform="translate(20 130)"><rect width="90" height="90" class="m"/><text x="45" y="112" class="ml">采矿机</text></g>
+            <g transform="translate(270 0)"><rect width="90" height="70" class="m"/><text x="45" y="-6" class="ml">协议核心 · 供电桩</text></g>
+            <g transform="translate(270 130)"><rect width="90" height="90" class="m m--y"/><text x="45" y="112" class="ml">精炼炉</text></g>
+            <g transform="translate(530 130)"><rect width="90" height="90" class="m"/><text x="45" y="112" class="ml">仓库存取线</text></g>
+          </g>
+          <g id="items"></g>
+        </svg>
+        <div class="readout mono">
+          <p>LIVE DEMO // AIC</p>
+          <p>THROUGHPUT <b id="tp">0</b>/min</p>
+          <p>POWER <b id="pw">0</b>%</p>
+        </div>
+      </div>
+      <div class="solutions__grid" id="solutionGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ORGANIZATION ============ -->
+  <section class="block" id="organization">
+    <header class="block__head">
+      <span class="block__no mono">03 / ORGANIZATION</span>
+      <h2>组织架构</h2>
+    </header>
+    <div class="org">
+      <div class="org__top">
+        <div class="org__node org__node--lead"><small class="mono">EXECUTIVE</small><b>管理员</b><span>监督 · 佩丽卡</span></div>
+      </div>
+      <div class="org__grid" id="deptGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ PEOPLE ============ -->
+  <section class="block block--gray" id="people">
+    <header class="block__head">
+      <span class="block__no mono">04 / PEOPLE</span>
+      <h2>人员名录</h2>
+      <p class="block__desc">终末地工业在职及合作派驻干员。人事简述由人力资源事务部提供。</p>
+    </header>
+    <div class="people__filter" id="peopleFilter"></div>
+    <div class="people" id="peopleGrid"></div>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section class="block" id="partners">
+    <header class="block__head">
+      <span class="block__no mono">05 / PARTNERS</span>
+      <h2>合作伙伴</h2>
+      <p class="block__desc">塔卫二的开拓者们隶属于不同的国家与组织，合作与竞争已成为常态。</p>
+    </header>
+    <div class="partners" id="partnerGrid"></div>
+  </section>
+
+  <!-- ============ NEWSROOM ============ -->
+  <section class="block block--dark" id="newsroom">
+    <header class="block__head">
+      <span class="block__no mono">06 / NEWSROOM</span>
+      <h2>新闻中心</h2>
+    </header>
+    <div class="news">
+      <ul class="news__list" id="newsList"></ul>
+      <div class="news__films">
+        <p class="mono news__label">企业影像 / FILMS</p>
+        <div class="films" id="films"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAREERS ============ -->
+  <section class="block" id="careers">
+    <header class="block__head">
+      <span class="block__no mono">07 / CAREERS</span>
+      <h2>加入我们</h2>
+      <p class="block__desc">开拓与探索是文明发展轨迹上永恒不变的主题。终末地工业期待与你同行。</p>
+    </header>
+    <div class="careers" id="jobList"></div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="block block--yellow" id="contact">
+    <header class="block__head">
+      <span class="block__no mono">08 / CONTACT</span>
+      <h2>联系我们</h2>
+    </header>
+    <div class="offices" id="offices"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <a href="#top" class="brand brand--light">
+      <span class="brand__mark"><img src="assets/endfield-industries.svg" alt=""></span>
+      <span class="brand__text"><b>终末地工业</b><small>ENDFIELD INDUSTRIES LTD.</small></span>
+    </a>
+    <p class="footer__motto">在这片历尽沧桑，而又发生着崭新变化的大地上，该做出你的选择了。</p>
+  </div>
+  <div class="footer__cols">
+    <div><h4>公司</h4><a href="#about">关于我们</a><a href="#organization">组织架构</a><a href="#partners">合作伙伴</a></div>
+    <div><h4>业务</h4><a href="#solutions">集成工业系统</a><a href="#solutions">协议核心</a><a href="#solutions">息壤工业</a></div>
+    <div><h4>资讯</h4><a href="#newsroom">新闻中心</a><a href="#newsroom">企业影像</a><a href="#careers">加入我们</a></div>
+    <div><h4>站点</h4><a href="archive.html">塔卫二档案馆</a><a href="https://wiki.biligame.com/zmd/" target="_blank" rel="noopener">BWIKI ↗</a><a href="https://endfield.hypergryph.com/" target="_blank" rel="noopener">游戏官网 ↗</a></div>
+  </div>
+  <div class="footer__legal mono">
+    <span>© ENDFIELD INDUSTRIES LTD. · TALOS-II</span>
+    <a class="footer__game" href="https://endfield.hypergryph.com/" target="_blank" rel="noopener" aria-label="明日方舟：终末地 游戏官网"><i class="footer__emblem"></i></a>
+    <span>本站为《明日方舟：终末地》同人创作的虚构企业网站，非官方，与上海鹰角网络科技有限公司无关。游戏设定、立绘与影像版权归鹰角网络所有。</span>
+  </div>
+</footer>
+
+<!-- drawer: staff profile -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__panel">
+    <button class="drawer__close" id="drawerClose" aria-label="关闭">✕</button>
+    <div class="drawer__body" id="drawerBody"></div>
+  </div>
+</aside>
+
+<!-- modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__box">
+    <button class="modal__close" id="modalClose" aria-label="关闭">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/corp-data.js"></script>
+<script src="js/corp.js"></script>
+</body>
+</html>

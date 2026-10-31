@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>员工终端登录 · 终末地工业</title>
+  <meta name="description" content="终末地工业员工终端（《明日方舟：终末地》同人虚构企业网站的演示登录页）">
+  <link rel="icon" type="image/svg+xml" href="assets/endfield-industries.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/corp.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="auth">
+
+<div class="auth__visual">
+  <video id="authVideo" autoplay muted loop playsinline></video>
+  <div class="auth__shade"></div>
+  <a href="index.html" class="brand brand--light auth__brand">
+    <span class="brand__mark"><img src="assets/endfield-industries.svg" alt=""></span>
+    <span class="brand__text"><b>终末地工业</b><small>ENDFIELD INDUSTRIES LTD.</small></span>
+  </a>
+  <div class="auth__copy">
+    <p class="mono eyebrow">DIJIANG INTRANET · v2.07</p>
+    <h1>道路在背后，<br>空旷的死寂则在身前。</h1>
+    <p>请您……行向起点。</p>
+  </div>
+  <ul class="auth__status mono" id="authStatus"></ul>
+</div>
+
+<main class="auth__panel">
+  <a href="index.html" class="auth__back mono">← 返回官网</a>
+
+  <!-- ============ LOGIN ============ -->
+  <section class="auth__view" id="viewLogin">
+    <p class="mono eyebrow eyebrow--ink">EMPLOYEE TERMINAL</p>
+    <h2>员工终端登录</h2>
+    <p class="auth__hint">请使用你的干员代号与访问密钥登录帝江号内部网络。</p>
+
+    <form class="auth__form" id="loginForm" autocomplete="off" novalidate>
+      <label class="field">
+        <span>干员代号</span>
+        <input id="opCode" name="operator" type="text" placeholder="例如：佩丽卡 / Perlica" list="opNames" autocomplete="off" required>
+        <datalist id="opNames"></datalist>
+      </label>
+      <label class="field">
+        <span>访问密钥</span>
+        <div class="field__wrap">
+          <input id="opKey" name="key" type="password" placeholder="••••••••" autocomplete="off" required>
+          <button type="button" class="field__eye" id="toggleKey" aria-label="显示密钥">显示</button>
+        </div>
+      </label>
+      <div class="auth__row">
+        <label class="check"><input type="checkbox" id="remember"><i></i>在此终端记住代号</label>
+        <button type="button" class="link" id="forgotBtn">忘记密钥？</button>
+      </div>
+      <p class="auth__error" id="loginError" role="alert"></p>
+      <button class="btn btn--ink auth__submit" type="submit"><span>接入网络</span><i>→</i></button>
+      <button class="auth__guest" type="button" id="guestBtn">以访客身份浏览</button>
+    </form>
+
+    <p class="auth__notice mono">演示界面 · 输入内容不会被上传或保存，请勿填写任何真实密码。</p>
+  </section>
+
+  <!-- ============ HANDSHAKE ============ -->
+  <section class="auth__view" id="viewAuth" hidden>
+    <p class="mono eyebrow eyebrow--ink">AUTHENTICATING</p>
+    <h2>正在验证身份</h2>
+    <div class="term auth__term" id="authLog"></div>
+    <div class="auth__bar"><i id="authBar"></i></div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="auth__view dash" id="viewDash" hidden>
+    <div class="dash__head">
+      <div class="dash__avatar"><img id="dashAvatar" alt="" referrerpolicy="no-referrer"></div>
+      <div>
+        <p class="mono" id="dashGroup"></p>
+        <h2>欢迎回来，<span id="dashName"></span></h2>
+        <p class="dash__title" id="dashTitle"></p>
+      </div>
+    </div>
+    <div class="dash__grid">
+      <div class="dash__card"><small class="mono">权限等级</small><b id="dashClearance"></b></div>
+      <div class="dash__card"><small class="mono">当前位置</small><b id="dashLoc"></b></div>
+      <div class="dash__card"><small class="mono">协议网络</small><b class="ok">● 已连接</b></div>
+    </div>
+    <div class="dash__section">
+      <h3 class="mono">今日任务 / TASKS</h3>
+      <ul class="dash__tasks" id="dashTasks"></ul>
+    </div>
+    <div class="dash__section">
+      <h3 class="mono">内部通知 / BULLETIN</h3>
+      <ul class="dash__bulletin" id="dashBulletin"></ul>
+    </div>
+    <div class="dash__actions">
+      <a class="btn btn--y" href="index.html#people"><span>查看人员名录</span><i>→</i></a>
+      <button class="btn btn--ink" id="logoutBtn"><span>断开连接</span><i>⏻</i></button>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__box">
+    <button class="modal__close" id="modalClose" aria-label="关闭">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/corp-data.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
