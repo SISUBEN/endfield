@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>塔卫二档案馆 · 明日方舟：终末地 非官方资料站</title>
+  <meta name="description" content="明日方舟：终末地 非官方同人资料站：干员档案、世界观资料、影像资料、玩法与集成工业、公告。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader__bar"><i id="loaderFill"></i></div>
+  <div class="loader__pct"><span id="loaderNum">0</span>%</div>
+  <div class="loader__log mono" id="loaderLog">BOOT SEQUENCE // INIT</div>
+  <div class="loader__mark">
+    <div class="logo logo--big"><b>塔</b><b>卫</b><b>二</b><small>TALOS-II ARCHIVE</small></div>
+    <div class="loader__line"></div>
+    <p class="mono">ARKNIGHTS: ENDFIELD · FAN SITE</p>
+  </div>
+</div>
+
+<!-- ============ SIDE NAV ============ -->
+<aside class="sidenav" id="sidenav">
+  <a href="#home" class="sidenav__logo logo"><b>塔</b><b>卫</b><b>二</b></a>
+  <nav class="sidenav__menu">
+    <a href="#home" data-label="首页" class="active"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></a>
+    <a href="#operators" data-label="干员档案"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></a>
+    <a href="#lore" data-label="世界观资料"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke-width="2"/></svg></a>
+    <a href="#media" data-label="影像资料"><svg viewBox="0 0 24 24"><path d="M3 5h14v14H3zM17 10l4-3v10l-4-3z"/></svg></a>
+    <a href="#industry" data-label="玩法 & 集成工业"><svg viewBox="0 0 24 24"><path d="M2 21V9l6 4V9l6 4V3h4v18z"/></svg></a>
+    <a href="#notice" data-label="公告"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></a>
+  </nav>
+  <div class="sidenav__foot">
+    <button class="sound" id="soundBtn" aria-label="声音开关"><i></i><i></i><i></i><i></i></button>
+    <span class="mono vert">FAN SITE</span>
+  </div>
+</aside>
+
+<!-- mobile top bar -->
+<header class="topbar">
+  <a href="#home" class="logo"><b>塔</b><b>卫</b><b>二</b></a>
+  <button class="burger" id="burger" aria-label="菜单"><i></i><i></i></button>
+</header>
+
+<!-- section indicator -->
+<div class="indicator mono" id="indicator">
+  <span id="indNum">01</span><i></i><span>06</span>
+  <em id="indName">HOME</em>
+</div>
+
+<main id="main">
+
+  <!-- ============ HOME ============ -->
+  <section class="sec sec--home" id="home" data-name="HOME">
+    <div class="grid-bg"></div>
+    <div class="home__visual"><img id="heroImg" alt="「丹青渡」版本PV封面" referrerpolicy="no-referrer"></div>
+    <div class="home__rings">
+      <svg viewBox="0 0 600 600">
+        <circle cx="300" cy="300" r="280" class="r1"/>
+        <circle cx="300" cy="300" r="230" class="r2"/>
+        <circle cx="300" cy="300" r="160" class="r3"/>
+        <g class="ticks"></g>
+      </svg>
+    </div>
+
+    <div class="home__hud hud-tl mono">
+      <p>[ REC ] <span class="blink">●</span></p>
+      <p>TALOS-II // 人工静止轨道</p>
+      <p>DIJIANG · 帝江号</p>
+    </div>
+    <div class="home__hud hud-br mono">
+      <p>CURRENT VERSION // 丹青渡</p>
+      <p>SIGNAL <span class="sig"><i></i><i></i><i></i><i></i><i></i></span></p>
+      <p id="clock">00:00:00 UTC</p>
+    </div>
+
+    <div class="home__title">
+      <p class="tag mono">// ARKNIGHTS: ENDFIELD · 非官方资料站</p>
+      <h1 class="scramble" data-text="终末地">终末地</h1>
+      <h2 class="en">TALOS-II<span>: ARCHIVE</span></h2>
+      <p class="lead">欢迎来到塔卫二，欢迎来到终末地工业。<br>在这片历尽沧桑，而又发生着崭新变化的大地上，该做出你的选择了。</p>
+      <div class="home__cta">
+        <a href="#operators" class="btn btn--y"><span>查看干员档案</span><i>→</i></a>
+        <a href="#media" class="btn btn--ghost"><span>观看影像资料</span><i>▶</i></a>
+      </div>
+    </div>
+
+    <div class="home__ticker">
+      <div class="ticker mono" id="ticker"></div>
+    </div>
+    <a href="#operators" class="scroll-hint mono">SCROLL<i></i></a>
+  </section>
+
+  <!-- ============ OPERATORS ============ -->
+  <section class="sec sec--ops" id="operators" data-name="OPERATORS">
+    <header class="sec__head">
+      <span class="sec__idx mono">02</span>
+      <div><h2>干员档案</h2><p class="mono">OPERATOR DOSSIER</p></div>
+      <span class="sec__deco mono">SOURCE // BWIKI</span>
+    </header>
+
+    <div class="ops">
+      <div class="ops__portrait" id="opPortrait">
+        <div class="ops__bigname" id="opBig"></div>
+        <img class="ops__art" id="opArt" alt="" referrerpolicy="no-referrer">
+        <div class="ops__frame"><i></i><i></i><i></i><i></i></div>
+        <p class="ops__code mono" id="opCode"></p>
+        <span class="ops__elem mono" id="opElemTag"></span>
+      </div>
+
+      <div class="ops__info">
+        <div class="ops__count mono"><span id="opIdx">01</span> / <span id="opTotal">00</span> · <span id="opStarTop"></span></div>
+        <h3 id="opName">—</h3>
+        <p class="ops__en mono" id="opEn"></p>
+        <dl class="ops__meta">
+          <div><dt>阵营</dt><dd id="opFaction">—</dd></div>
+          <div><dt>种族</dt><dd id="opRace">—</dd></div>
+          <div><dt>职业</dt><dd id="opClass">—</dd></div>
+          <div><dt>属性</dt><dd id="opElem">—</dd></div>
+          <div><dt>专长</dt><dd id="opSpec">—</dd></div>
+          <div><dt>实装</dt><dd id="opDate">—</dd></div>
+        </dl>
+        <p class="ops__tags" id="opTags"></p>
+        <blockquote id="opToken">—</blockquote>
+        <p class="ops__desc" id="opDesc">—</p>
+        <div class="ops__stats" id="opStats"></div>
+        <p class="ops__cv mono" id="opCv"></p>
+      </div>
+
+      <div class="ops__side">
+        <div class="ops__filter" id="opFilter"></div>
+        <div class="ops__list" id="opList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LORE ============ -->
+  <section class="sec sec--lore dark" id="lore" data-name="LORE">
+    <header class="sec__head">
+      <span class="sec__idx mono">03</span>
+      <div><h2>世界观资料</h2><p class="mono">ARCHIVE · LORE</p></div>
+      <span class="sec__deco mono">ARKNIGHTS: ENDFIELD</span>
+    </header>
+    <div class="lore">
+      <div class="lore__stage" id="loreStage"></div>
+      <div class="lore__panel">
+        <p class="mono lore__num"><span id="loreIdx">1</span> / <span id="loreTotal">6</span></p>
+        <h3 id="loreTitle">—</h3>
+        <p class="mono lore__sub" id="loreSub">—</p>
+        <p id="loreText">—</p>
+        <div class="lore__ctrl">
+          <button class="arrow" id="lorePrev" aria-label="上一个">←</button>
+          <div class="lore__dots" id="loreDots"></div>
+          <button class="arrow" id="loreNext" aria-label="下一个">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEDIA ============ -->
+  <section class="sec sec--media" id="media" data-name="MEDIA">
+    <header class="sec__head">
+      <span class="sec__idx mono">04</span>
+      <div><h2>影像资料</h2><p class="mono">INFORMATION · MEDIA</p></div>
+      <span class="sec__deco mono" id="mediaTotal">TOTAL 00 FILES</span>
+    </header>
+    <div class="media">
+      <div class="media__feature" id="mediaFeature">
+        <div class="media__screen" id="mediaScreen">
+          <video id="mediaVideo" playsinline muted loop preload="none"></video>
+          <div class="media__play">▶</div>
+          <span class="mono media__time">PREVIEW</span>
+        </div>
+        <div class="media__cap">
+          <span class="chip mono" id="mfType"></span>
+          <span class="mono" id="mfDate"></span>
+          <h3 id="mfTitle">—</h3>
+          <a class="mono media__more" href="https://endfield.hypergryph.com/#information" target="_blank" rel="noopener">前往官网观看完整影像 ↗</a>
+        </div>
+      </div>
+      <ul class="media__list" id="mediaList"></ul>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRY ============ -->
+  <section class="sec sec--ind" id="industry" data-name="GAMEPLAY">
+    <header class="sec__head">
+      <span class="sec__idx mono">05</span>
+      <div><h2>玩法 & 集成工业</h2><p class="mono">GAMEPLAY · AIC</p></div>
+      <span class="sec__deco mono">AUTOMATED INDUSTRY COMPLEX</span>
+    </header>
+    <div class="ind">
+      <div class="ind__groups" id="indGroups"></div>
+      <div class="ind__tabs" id="indTabs"></div>
+      <div class="ind__body">
+        <div class="ind__viz">
+          <svg viewBox="0 0 640 360" id="factory">
+            <defs>
+              <pattern id="belt" width="20" height="20" patternUnits="userSpaceOnUse">
+                <rect width="20" height="20" fill="#2a2a2a"/><path d="M0 0 10 10 0 20" stroke="#444" stroke-width="3" fill="none"/>
+              </pattern>
+            </defs>
+            <g class="grid-lines"></g>
+            <rect x="40" y="160" width="560" height="28" fill="url(#belt)"/>
+            <rect x="300" y="60" width="28" height="100" fill="url(#belt)"/>
+            <g class="machines">
+              <g transform="translate(20 130)"><rect width="90" height="90" class="m"/><text x="45" y="112" class="ml">采矿机</text></g>
+              <g transform="translate(270 0)"><rect width="90" height="70" class="m"/><text x="45" y="-6" class="ml">协议核心 · 供电桩</text></g>
+              <g transform="translate(270 130)"><rect width="90" height="90" class="m m--y"/><text x="45" y="112" class="ml">精炼炉</text></g>
+              <g transform="translate(530 130)"><rect width="90" height="90" class="m"/><text x="45" y="112" class="ml">仓库存取线</text></g>
+            </g>
+            <g id="items"></g>
+          </svg>
+          <div class="ind__readout mono">
+            <p>THROUGHPUT <b id="tp">0</b>/min</p>
+            <p>POWER <b id="pw">0</b>%</p>
+            <p>STATUS <b class="ok">ONLINE</b></p>
+          </div>
+        </div>
+        <div class="ind__text">
+          <p class="mono ind__step" id="indStep">01</p>
+          <p class="mono ind__group" id="indGroupName"></p>
+          <h3 id="indTitle">—</h3>
+          <p id="indText">—</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOTICE ============ -->
+  <section class="sec sec--notice" id="notice" data-name="NOTICE">
+    <header class="sec__head">
+      <span class="sec__idx mono">06</span>
+      <div><h2>公告</h2><p class="mono">NOTICE BOARD</p></div>
+      <span class="sec__deco mono">SOURCE // ENDFIELD.HYPERGRYPH.COM</span>
+    </header>
+    <div class="notice">
+      <div class="notice__filter" id="noticeFilter">
+        <button class="active" data-f="all">最新</button>
+        <button data-f="notice">公告</button>
+        <button data-f="news">新闻</button>
+      </div>
+      <ul class="notice__list" id="noticeList"></ul>
+    </div>
+
+    <footer class="footer">
+      <div class="logo"><b>塔</b><b>卫</b><b>二</b></div>
+      <p class="mono">塔卫二档案馆 —— 《明日方舟：终末地》非官方同人资料站，与上海鹰角网络科技有限公司无关。</p>
+      <p class="mono">干员资料与立绘来自 <a href="https://wiki.biligame.com/zmd/" target="_blank" rel="noopener">明日方舟终末地 BWIKI</a>；世界观、玩法、影像与公告来自 <a href="https://endfield.hypergryph.com/" target="_blank" rel="noopener">官方网站</a>。游戏素材版权归鹰角网络所有。</p>
+    </footer>
+  </section>
+
+</main>
+
+<!-- modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__box">
+    <button class="modal__close" id="modalClose" aria-label="关闭">✕</button>
+    <p class="mono modal__meta" id="modalMeta"></p>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor"><i></i></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
