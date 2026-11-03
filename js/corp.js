@@ -41,8 +41,25 @@
     `<li><span class="mono">PHASE ${h.step}</span><h3>${h.title}</h3><p>${h.text}</p></li>`).join('');
 
   /* ---------------- solutions ---------------- */
-  $('#solutionGrid').innerHTML = C.solutions.map(s =>
-    `<article class="sol"><span class="mono">${s.code}</span><h3>${s.title}</h3><small>${s.en}</small><p>${s.text}</p></article>`).join('');
+  $('#solutionGrid').innerHTML = C.solutions.map((s, i) =>
+    `<button type="button" class="sol" data-i="${i}" aria-label="查看${s.title}三维模型"><span class="mono">${s.code}</span><h3>${s.title}</h3><small>${s.en}</small><p>${s.text}</p><em class="sol__view mono">查看模型 ▸</em></button>`).join('');
+  $$('.sol').forEach(el => el.addEventListener('click', () => openModel(C.solutions[+el.dataset.i])));
+
+  let disposeModel = null, modelToken = null;
+  async function openModel(s) {
+    openModal(`<div class="viewer" id="viewer"><p class="viewer__status mono" id="viewerStatus">LOADING MODEL…</p></div>
+      <div class="viewer__cap"><p class="mono">${s.code} · MODEL VIEWER · 示意模型</p><h3>${s.title}<small>${s.en}</small></h3><p>${s.text}</p>
+      <p class="mono viewer__hint">拖动旋转 · 滚轮 / 双指缩放</p></div>`, 'model');
+    const token = modelToken = {};
+    try {
+      await window.EFModels.load();
+      if (modelToken !== token) return;
+      disposeModel = window.EFModels.mount($('#viewer'), s.code);
+      $('#viewerStatus').remove();
+    } catch (e) {
+      if (modelToken === token) $('#viewerStatus').textContent = '模型加载失败：需要网络连接与 WebGL 支持。';
+    }
+  }
 
   const gl = $('#factory .grid-lines');
   for (let x = 0; x <= 640; x += 32) gl.insertAdjacentHTML('beforeend', `<line x1="${x}" y1="0" x2="${x}" y2="360"/>`);
@@ -188,6 +205,8 @@
   }
   function closeModal() {
     $$('video', modal).forEach(v => v.pause());
+    modelToken = null;
+    if (disposeModel) { disposeModel(); disposeModel = null; }
     modal.className = 'modal';
     modal.setAttribute('aria-hidden', 'true');
     $('#modalBody').innerHTML = '';
