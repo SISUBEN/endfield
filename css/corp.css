@@ -234,6 +234,16 @@ img { display: block; max-width: 100%; }
 .office b { display: block; font-size: 20px; font-weight: 900; margin: 6px 0; }
 .office p { font-size: 14px; }
 .block--yellow .block__no { color: var(--ink); }
+.community { margin-top: 48px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; background: var(--ink); color: #eee; padding: 28px 32px; position: relative; }
+.community::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(45deg, var(--y) 0 8px, var(--ink) 8px 16px); }
+.community__mark { width: 88px; height: 88px; transition: transform .5s var(--ease); }
+.community:hover .community__mark { transform: rotate(60deg); }
+.community__body .mono { color: var(--y); }
+.community__body h3 { font-family: var(--f-en); font-size: 32px; font-weight: 800; letter-spacing: .02em; color: #fff; margin: 4px 0 6px; line-height: 1.1; }
+.community__body p:last-child { color: #aaa; font-size: 14px; line-height: 1.8; }
+.community:hover .community__btn::before { transform: scaleX(1); transform-origin: left; }
+.community:hover .community__btn { color: var(--y); }
+.utility .discord-link { color: var(--y); }
 
 
 /* ===================== FOOTER ===================== */
@@ -336,6 +346,10 @@ img { display: block; max-width: 100%; }
   .block__desc { grid-column: 1; }
   .block__no { justify-self: start; }
   .solutions__grid, .org__grid, .partners, .facts, .offices, .films { grid-template-columns: 1fr; }
+  .community { grid-template-columns: auto 1fr; gap: 18px; padding: 24px 20px 24px 26px; }
+  .community__mark { width: 64px; height: 64px; }
+  .community__body h3 { font-size: 26px; }
+  .community__btn { grid-column: 1 / -1; justify-content: center; }
   .film:first-child { grid-column: auto; }
   .org__grid { border-top: 0; padding-top: 0; }
   .org__top::after, .dept::before { display: none; }

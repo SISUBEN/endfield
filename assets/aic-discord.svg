@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 432 432">
+  <defs>
+    <clipPath id="hex"><path d="M256 46 437.9 151 437.9 361 256 466 74.1 361 74.1 151Z"/></clipPath>
+    <g id="beltIn"><rect x="56" y="-26" width="200" height="52" fill="#121212"/><path d="M104 -13l-13 13 13 13M140 -13l-13 13 13 13M176 -13l-13 13 13 13" fill="none" stroke="#fff000" stroke-width="8"/></g>
+    <g id="beltOut"><rect x="56" y="-26" width="200" height="52" fill="#121212"/><path d="M91 -13l13 13-13 13M127 -13l13 13-13 13M163 -13l13 13-13 13" fill="none" stroke="#fff000" stroke-width="8"/></g>
+  </defs>
+  <path d="M256 46 437.9 151 437.9 361 256 466 74.1 361 74.1 151Z" fill="#fff000"/>
+  <path d="M256 70 417.1 163 417.1 349 256 442 94.9 349 94.9 163Z" fill="none" stroke="#121212" stroke-width="5"/>
+  <g clip-path="url(#hex)"><g transform="translate(256 256)">
+    <use href="#beltIn" transform="rotate(-150)"/>
+    <use href="#beltIn" transform="rotate(-30)"/>
+    <use href="#beltOut" transform="rotate(90)"/>
+  </g></g>
+  <path d="M256 186 316.6 221 316.6 291 256 326 195.4 291 195.4 221Z" fill="#121212"/>
+  <path d="M256 226 282 241 282 271 256 286 230 271 230 241Z" fill="#fff000"/>
+</svg>
