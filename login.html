@@ -12,16 +12,13 @@
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#121212">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/corp.css">
   <link rel="stylesheet" href="css/login.css">
 </head>
 <body class="auth">
 
 <div class="auth__visual">
-  <video id="authVideo" autoplay muted loop playsinline></video>
   <div class="auth__shade"></div>
   <a href="index.html" class="brand brand--light auth__brand">
     <span class="brand__mark"><img src="assets/endfield-industries.svg" alt=""></span>
@@ -80,7 +77,7 @@
   <!-- ============ DASHBOARD ============ -->
   <section class="auth__view dash" id="viewDash" hidden>
     <div class="dash__head">
-      <div class="dash__avatar"><img id="dashAvatar" alt="" referrerpolicy="no-referrer"></div>
+      <div class="dash__avatar"><img id="dashAvatar" alt=""></div>
       <div>
         <p class="mono" id="dashGroup"></p>
         <h2>欢迎回来，<span id="dashName"></span></h2>

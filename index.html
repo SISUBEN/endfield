@@ -6,9 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <title>终末地工业 Endfield Industries Ltd.</title>
   <meta name="description" content="终末地工业——塔卫二技术承包商，集成工业系统与协议传送技术的开发者。（《明日方舟：终末地》同人虚构企业网站）">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="icon" type="image/svg+xml" href="assets/endfield-industries.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
@@ -69,7 +67,7 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero">
-    <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto"></video>
+    <video class="hero__video" id="heroVideo" muted loop playsinline preload="none"></video>
     <div class="hero__shade"></div>
     <div class="hero__inner">
       <p class="eyebrow mono">ENDFIELD INDUSTRIES · TALOS-II</p>
@@ -81,7 +79,7 @@
       </div>
     </div>
     <div class="hero__meta mono">
-      <span>REEL // 塔卫二：一号简报</span>
+      <button class="hero__play" id="heroPlay"><i>▶</i><span>播放影像 · 塔卫二：一号简报</span></button>
       <span>DIJIANG · GEOSTATIONARY</span>
     </div>
   </section>

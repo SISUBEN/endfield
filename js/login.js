@@ -12,10 +12,6 @@
   /* ---------------- visual side ---------------- */
   const reel = S.media.find(m => m.title.includes('宏山')) || S.media[0];
   $('.auth__visual').style.backgroundImage = `url("${reel.cover}")`;
-  const video = $('#authVideo');
-  video.poster = reel.cover;
-  video.src = reel.preview;
-  video.play().catch(() => {});
 
   const statusLines = () => [
     ['NODE', 'DIJIANG-CORE-07'],

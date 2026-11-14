@@ -29,9 +29,15 @@
   const reel = S.media.find(m => m.title.includes('一号简报'));
   const hero = $('.hero'), heroVideo = $('#heroVideo');
   hero.style.backgroundImage = `url("${reel.cover}")`;
-  heroVideo.poster = reel.cover;
-  heroVideo.src = reel.preview;
-  heroVideo.play().catch(() => {});
+  // 影像为官网外链且体积较大，点击后才加载
+  const heroPlay = $('#heroPlay');
+  heroPlay.addEventListener('click', () => {
+    if (!heroVideo.src) heroVideo.src = reel.preview;
+    const playing = hero.classList.toggle('playing');
+    playing ? heroVideo.play().catch(() => hero.classList.remove('playing')) : heroVideo.pause();
+    $('i', heroPlay).textContent = playing ? '❚❚' : '▶';
+  });
+  heroVideo.addEventListener('error', () => { hero.classList.remove('playing'); $('i', heroPlay).textContent = '▶'; });
 
   $('#facts').innerHTML = C.facts.map(f =>
     `<div class="fact"><small class="mono">${f.k}</small><b>${f.v}</b><span>${f.sub}</span></div>`).join('');
@@ -104,7 +110,7 @@
     `<button class="${i ? '' : 'active'}" data-g="${g}">${g}</button>`).join('');
   $('#peopleGrid').innerHTML = people.map((p, i) =>
     `<button class="person" data-i="${i}" data-g="${p.group}" style="--ec:${S.elements[p.elem]}">
-      <div class="person__img"><img src="${p.avatar}" alt="${p.n}" loading="lazy" referrerpolicy="no-referrer"></div>
+      <div class="person__img"><img src="${p.avatar}" alt="${p.n}" loading="lazy"></div>
       <div class="person__body"><b>${p.n}</b><span>${p.title}</span><span class="mono">${p.group} · ${p.cls}</span></div>
     </button>`).join('');
   $$('#peopleFilter button').forEach(b => b.addEventListener('click', () => {
@@ -122,7 +128,7 @@
     const src = p.art || p.avatar;
     $('#drawerBody').innerHTML = `
       <div class="dossier__art" style="--ec:${S.elements[p.elem]}">
-        <img src="${src}" alt="${p.n}" class="${p.art ? '' : 'is-avatar'}" referrerpolicy="no-referrer">
+        <img src="${src}" alt="${p.n}" class="${p.art ? '' : 'is-avatar'}">
         <span class="dossier__stamp mono">PERSONNEL FILE</span>
       </div>
       <div class="dossier__body">

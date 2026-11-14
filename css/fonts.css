@@ -1,0 +1,7 @@
+/* 本地字体，由 tools/build-fonts.py 生成。Noto Sans SC 只含站内用到的字，其余回退到系统字体。 */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 400; font-display: swap; src: url('../assets/fonts/barlow-condensed-400.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url('../assets/fonts/barlow-condensed-600.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-display: swap; src: url('../assets/fonts/barlow-condensed-800.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-display: swap; src: url('../assets/fonts/jetbrains-mono-400.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 600; font-display: swap; src: url('../assets/fonts/jetbrains-mono-600.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans SC'; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/noto-sans-sc-subset.woff2') format('woff2'); }

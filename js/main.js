@@ -92,7 +92,7 @@
   const opList = $('#opList');
   opList.innerHTML = OPS.map((op, i) => `
     <button data-i="${i}" data-cls="${op.cls}" style="--sc:${starColor[op.star]};--ec:${D.elements[op.elem]}" title="${op.n}">
-      <img src="${op.avatar}" alt="${op.n}" loading="lazy" referrerpolicy="no-referrer">
+      <img src="${op.avatar}" alt="${op.n}" loading="lazy">
       <span>${op.n}</span>
     </button>`).join('');
   $$('button', opList).forEach(b => {
@@ -223,7 +223,7 @@
   const mList = $('#mediaList'), screen = $('#mediaScreen'), video = $('#mediaVideo');
   $('#mediaTotal').textContent = `TOTAL ${pad(D.media.length)} FILES`;
   mList.innerHTML = D.media.map((m, i) =>
-    `<li data-i="${i}"><img src="${m.cover}" alt="" loading="lazy" referrerpolicy="no-referrer"><div><h4>${m.title}</h4><p class="mono">${m.type} · ${m.date}</p></div><span class="mono">${m.len}</span></li>`).join('');
+    `<li data-i="${i}"><img src="${m.cover}" alt="" loading="lazy"><div><h4>${m.title}</h4><p class="mono">${m.type} · ${m.date}</p></div><span class="mono">${m.len}</span></li>`).join('');
   let curMedia = 0;
   function showMedia(i) {
     curMedia = i;
