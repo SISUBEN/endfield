@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/employee.html", "destination": "/#people", "permanent": true },
+    { "source": "/employee", "destination": "/#people", "permanent": true }
+  ]
+}

@@ -84,19 +84,44 @@
         <p class="dash__title" id="dashTitle"></p>
       </div>
     </div>
-    <div class="dash__grid">
-      <div class="dash__card"><small class="mono">权限等级</small><b id="dashClearance"></b></div>
-      <div class="dash__card"><small class="mono">当前位置</small><b id="dashLoc"></b></div>
-      <div class="dash__card"><small class="mono">协议网络</small><b class="ok">● 已连接</b></div>
+    <nav class="dash__tabs" role="tablist" id="dashTabs">
+      <button role="tab" data-tab="overview" class="active">概览</button>
+      <button role="tab" data-tab="mail">邮件 <em id="mailBadge"></em></button>
+      <button role="tab" data-tab="briefs">任务简报</button>
+      <button role="tab" data-tab="files">档案库</button>
+    </nav>
+
+    <div class="dash__pane" data-pane="overview">
+      <div class="dash__grid">
+        <div class="dash__card"><small class="mono">权限等级</small><b id="dashClearance"></b></div>
+        <div class="dash__card"><small class="mono">当前位置</small><b id="dashLoc"></b></div>
+        <div class="dash__card"><small class="mono">协议网络</small><b class="ok">● 已连接</b></div>
+      </div>
+      <div class="dash__section">
+        <h3 class="mono">今日任务 / TASKS</h3>
+        <ul class="dash__tasks" id="dashTasks"></ul>
+      </div>
+      <div class="dash__section">
+        <h3 class="mono">内部通知 / BULLETIN</h3>
+        <ul class="dash__bulletin" id="dashBulletin"></ul>
+      </div>
     </div>
-    <div class="dash__section">
-      <h3 class="mono">今日任务 / TASKS</h3>
-      <ul class="dash__tasks" id="dashTasks"></ul>
+
+    <div class="dash__pane" data-pane="mail" hidden>
+      <ul class="mail" id="mailList"></ul>
+      <article class="mail__read" id="mailRead" hidden></article>
     </div>
-    <div class="dash__section">
-      <h3 class="mono">内部通知 / BULLETIN</h3>
-      <ul class="dash__bulletin" id="dashBulletin"></ul>
+
+    <div class="dash__pane" data-pane="briefs" hidden>
+      <div class="briefs" id="briefList"></div>
     </div>
+
+    <div class="dash__pane" data-pane="files" hidden>
+      <p class="files__hint mono" id="filesHint"></p>
+      <ul class="files" id="fileList"></ul>
+      <article class="file__read" id="fileRead" hidden></article>
+    </div>
+
     <div class="dash__actions">
       <a class="btn btn--y" href="index.html#people"><span>查看人员名录</span><i>→</i></a>
       <button class="btn btn--ink" id="logoutBtn"><span>断开连接</span><i>⏻</i></button>
@@ -113,6 +138,7 @@
 
 <script src="js/data.js"></script>
 <script src="js/corp-data.js"></script>
+<script src="js/terminal-data.js"></script>
 <script src="js/login.js"></script>
 </body>
 </html>

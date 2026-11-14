@@ -32,36 +32,9 @@
   </script>
   <link rel="stylesheet" href="css/corp.css">
 </head>
-<body>
+<body data-page="home">
 
-<!-- ============ TOP BAR ============ -->
-<div class="utility mono">
-  <span>帝江号协议网络 · <b class="ok">● ONLINE</b></span>
-  <span class="utility__right">
-    <span id="utcClock">00:00:00 UTC</span>
-    <button class="lang" id="langBtn">中文 / EN</button>
-    <a class="discord-link" href="https://discord.gg/Xm66BY5gPT" target="_blank" rel="noopener">DISCORD ↗</a>
-    <a class="terminal" href="login.html">员工终端 ▸</a>
-  </span>
-</div>
-
-<header class="nav" id="nav">
-  <a href="#top" class="brand" aria-label="终末地工业 首页">
-    <span class="brand__mark"><img src="assets/endfield-industries.svg" alt=""></span>
-    <span class="brand__text"><b>终末地工业</b><small>ENDFIELD INDUSTRIES LTD.</small></span>
-  </a>
-  <nav class="nav__links" id="navLinks">
-    <a href="#about">关于我们</a>
-    <a href="#solutions">业务与技术</a>
-    <a href="#organization">组织架构</a>
-    <a href="#people">人员名录</a>
-    <a href="#partners">合作伙伴</a>
-    <a href="#newsroom">新闻中心</a>
-    <a href="#careers">加入我们</a>
-  </nav>
-  <a href="#contact" class="nav__cta">联系我们</a>
-  <button class="burger" id="burger" aria-label="菜单"><i></i><i></i></button>
-</header>
+<div id="shellTop"></div>
 
 <main id="top">
 
@@ -74,8 +47,8 @@
       <h1>开拓塔卫二，<br>从一条产线开始。</h1>
       <p class="hero__lead">终末地工业是塔卫二著名的技术承包商之一。我们以协议源石与集成工业系统，在远离文明环带的荒野上建立完整的能源与技术生产线。</p>
       <div class="hero__cta">
-        <a href="#solutions" class="btn btn--y"><span>了解我们的技术</span><i>→</i></a>
-        <a href="#careers" class="btn btn--line"><span>加入终末地</span><i>→</i></a>
+        <a href="products.html" class="btn btn--y"><span>了解我们的技术</span><i>→</i></a>
+        <a href="careers.html" class="btn btn--line"><span>加入终末地</span><i>→</i></a>
       </div>
     </div>
     <div class="hero__meta mono">
@@ -140,6 +113,7 @@
       </div>
       <div class="solutions__grid" id="solutionGrid"></div>
     </div>
+    <a class="more mono" href="products.html">查看全部产品与技术 →</a>
   </section>
 
   <!-- ============ ORGANIZATION ============ -->
@@ -190,6 +164,7 @@
         <div class="films" id="films"></div>
       </div>
     </div>
+    <a class="more mono" href="news.html">进入新闻中心 →</a>
   </section>
 
   <!-- ============ CAREERS ============ -->
@@ -200,6 +175,7 @@
       <p class="block__desc">开拓与探索是文明发展轨迹上永恒不变的主题。终末地工业期待与你同行。</p>
     </header>
     <div class="careers" id="jobList"></div>
+    <a class="more mono" href="careers.html">查看全部岗位 →</a>
   </section>
 
   <!-- ============ CONTACT ============ -->
@@ -222,26 +198,7 @@
 
 </main>
 
-<footer class="footer">
-  <div class="footer__top">
-    <a href="#top" class="brand brand--light">
-      <span class="brand__mark"><img src="assets/endfield-industries.svg" alt=""></span>
-      <span class="brand__text"><b>终末地工业</b><small>ENDFIELD INDUSTRIES LTD.</small></span>
-    </a>
-    <p class="footer__motto">在这片历尽沧桑，而又发生着崭新变化的大地上，该做出你的选择了。</p>
-  </div>
-  <div class="footer__cols">
-    <div><h4>公司</h4><a href="#about">关于我们</a><a href="#organization">组织架构</a><a href="#partners">合作伙伴</a></div>
-    <div><h4>业务</h4><a href="#solutions">集成工业系统</a><a href="#solutions">协议核心</a><a href="#solutions">息壤工业</a></div>
-    <div><h4>资讯</h4><a href="#newsroom">新闻中心</a><a href="#newsroom">企业影像</a><a href="#careers">加入我们</a></div>
-    <div><h4>站点</h4><a href="archive.html">塔卫二档案馆</a><a href="https://discord.gg/Xm66BY5gPT" target="_blank" rel="noopener">Discord 社区 ↗</a><a href="https://wiki.biligame.com/zmd/" target="_blank" rel="noopener">BWIKI ↗</a><a href="https://endfield.hypergryph.com/" target="_blank" rel="noopener">游戏官网 ↗</a></div>
-  </div>
-  <div class="footer__legal mono">
-    <span>© ENDFIELD INDUSTRIES LTD. · TALOS-II</span>
-    <a class="footer__game" href="https://endfield.hypergryph.com/" target="_blank" rel="noopener" aria-label="明日方舟：终末地 游戏官网"><i class="footer__emblem"></i></a>
-    <span>本站为《明日方舟：终末地》同人创作的虚构企业网站，非官方，与上海鹰角网络科技有限公司无关。游戏设定、立绘与影像版权归鹰角网络所有。</span>
-  </div>
-</footer>
+<div id="shellBottom"></div>
 
 <!-- drawer: staff profile -->
 <aside class="drawer" id="drawer" aria-hidden="true">
@@ -251,17 +208,11 @@
   </div>
 </aside>
 
-<!-- modal -->
-<div class="modal" id="modal" aria-hidden="true">
-  <div class="modal__box">
-    <button class="modal__close" id="modalClose" aria-label="关闭">✕</button>
-    <div id="modalBody"></div>
-  </div>
-</div>
 
 <script src="js/data.js"></script>
 <script src="js/corp-data.js"></script>
 <script src="js/models.js"></script>
+<script src="js/shell.js"></script>
 <script src="js/corp.js"></script>
 </body>
 </html>

@@ -28,7 +28,6 @@
   const findOp = code => roster.find(o => norm(o.n) === norm(code) || (o.en && norm(o.en) === norm(code)));
   $('#opNames').innerHTML = roster.map(o => `<option value="${o.n}">${o.en || ''}</option>`).join('');
 
-  const clearance = { 管理层: 'Ω · 最高权限', 危机处理小组: 'Lv.4 · 一线行动', Z7行动组: 'Lv.3 · 行动组', 特种技术部门: 'Lv.3 · 特种技术', 外勤与驻地: 'Lv.3 · 外勤', 合作派驻: 'Lv.2 · 合作访问' };
   const locationOf = (o, group, title) => {
     if (title.includes('清波寨')) return '清波寨办事处';
     if (o.faction === '宏山科学院') return '武陵科学发展区';
@@ -110,9 +109,106 @@
     await sleep(400);
     renderDash(op);
     show('viewDash');
+    document.body.classList.add('signed-in');
   }
 
+  /* ---------------- terminal tabs ---------------- */
+  const T = window.TERMINAL;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let session = null;
+
+  $('#dashTabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]');
+    if (b) showTab(b.dataset.tab);
+  });
+  function showTab(name) {
+    $$('#dashTabs [data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    $$('.dash__pane').forEach(p => { p.hidden = p.dataset.pane !== name; });
+    $('#mailRead').hidden = $('#fileRead').hidden = true;
+    $('#mailList').hidden = $('#fileList').hidden = false;
+  }
+
+  const mailFor = (name, group) => T.mail.filter(m => m.to.includes('*') || m.to.includes(group) || m.to.includes(name));
+  function renderMail() {
+    const list = session.mail;
+    const unread = list.filter(m => !session.read.has(m.id)).length;
+    $('#mailBadge').textContent = unread || '';
+    $('#mailList').innerHTML = list.length ? list.map(m => `
+      <li><button class="mail__item ${session.read.has(m.id) ? '' : 'unread'}" data-id="${m.id}">
+        <span class="mail__from">${esc(m.sender)}<small class="mono">${esc(m.from)}</small></span>
+        <span class="mail__subj">${esc(m.subject)}</span>
+        <span class="mail__time mono">${m.time}</span>
+      </button></li>`).join('') : '<li class="empty mono">收件箱为空 · 访客会话不接收内部邮件</li>';
+  }
+  $('#mailList').addEventListener('click', e => {
+    const b = e.target.closest('[data-id]');
+    if (!b) return;
+    const m = T.mail.find(x => x.id === b.dataset.id);
+    session.read.add(m.id);
+    renderMail();
+    $('#mailRead').innerHTML = `
+      <button class="back mono" data-back>← 返回收件箱</button>
+      <p class="mono">FROM ${esc(m.from)} · ${esc(m.sender)} · ${m.time}</p>
+      <h3>${esc(m.subject)}</h3>
+      ${m.body.map(p => `<p>${esc(p)}</p>`).join('')}`;
+    $('#mailList').hidden = true;
+    $('#mailRead').hidden = false;
+  });
+  $('#mailRead').addEventListener('click', e => {
+    if (e.target.closest('[data-back]')) { $('#mailRead').hidden = true; $('#mailList').hidden = false; }
+  });
+
+  function renderBriefs(key) {
+    $('#briefList').innerHTML = (T.briefs[key] || []).map(b => `
+      <article class="brief">
+        <header><span class="mono">${b.code}</span><b class="brief__status">${b.status}</b></header>
+        <h3>${esc(b.title)}</h3>
+        <dl><div><dt>地点</dt><dd>${esc(b.loc)}</dd></div><div><dt>优先级</dt><dd class="p-${b.priority}">${b.priority}</dd></div><div><dt>威胁</dt><dd>${esc(b.threat)}</dd></div></dl>
+        <ol>${b.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ol>
+      </article>`).join('');
+  }
+
+  // [[n|文字]] 需要 n 级权限；不足时涂黑，长度与原文一致
+  const redact = (text, lvl) => esc(text).replace(/\[\[(\d)\|([^\]]+)\]\]/g, (_, n, t) => +n <= lvl
+    ? `<mark class="declass" title="已解密 · Lv.${n}">${t}</mark>`
+    : `<span class="redacted" title="权限不足 · 需要 ${T.levelNames[n] || 'Lv.' + n}">${'█'.repeat(t.length)}</span>`);
+
+  function renderFiles() {
+    const lvl = session.level;
+    $('#filesHint').textContent = `当前权限 ${T.levelNames[lvl]} · 涂黑部分需要更高权限`;
+    $('#fileList').innerHTML = T.files.map(f => {
+      const locked = lvl < f.min;
+      const hidden = (f.body.match(/\[\[(\d)\|/g) || []).filter(x => +x[2] > lvl).length;
+      return `<li><button class="file ${locked ? 'locked' : ''}" data-code="${f.code}" ${locked ? 'disabled' : ''}>
+        <span class="mono">${f.code}</span><b>${esc(f.title)}</b>
+        <small class="mono">${locked ? `🔒 需要 ${T.levelNames[f.min]}` : hidden ? `${hidden} 处涂黑` : '完整可读'}</small>
+      </button></li>`;
+    }).join('');
+  }
+  $('#fileList').addEventListener('click', e => {
+    const b = e.target.closest('[data-code]');
+    if (!b || b.disabled) return;
+    const f = T.files.find(x => x.code === b.dataset.code);
+    $('#fileRead').innerHTML = `
+      <button class="back mono" data-back>← 返回档案库</button>
+      <p class="mono">${f.code} · CLASSIFIED · 读取权限 ${T.levelNames[session.level]}</p>
+      <h3>${esc(f.title)}</h3>
+      <p class="file__body">${redact(f.body, session.level)}</p>
+      <p class="file__foot mono">本档案的访问已记录。</p>`;
+    $('#fileList').hidden = true;
+    $('#fileRead').hidden = false;
+  });
+  $('#fileRead').addEventListener('click', e => {
+    if (e.target.closest('[data-back]')) { $('#fileRead').hidden = true; $('#fileList').hidden = false; }
+  });
+
   function renderDash(op) {
+    const group = op ? C.staff[op.n][0] : '访客';
+    session = { level: op ? T.levels[group] : 0, mail: op ? mailFor(op.n, group) : [], read: new Set() };
+    renderMail();
+    renderBriefs(group);
+    renderFiles();
+    showTab('overview');
     if (op) {
       const [group, title] = C.staff[op.n];
       $('#dashAvatar').src = op.avatar;
@@ -120,7 +216,7 @@
       $('#dashGroup').textContent = `${group.toUpperCase()} · ${op.cls} · ${op.elem}`;
       $('#dashName').textContent = op.n;
       $('#dashTitle').textContent = title;
-      $('#dashClearance').textContent = clearance[group];
+      $('#dashClearance').textContent = T.levelNames[T.levels[group]];
       $('#dashLoc').textContent = locationOf(op, group, title);
       $('#dashTasks').innerHTML = tasks[group].map((t, i) => `<li class="${i === 0 ? 'done' : ''}">${t}</li>`).join('');
     } else {
@@ -129,7 +225,7 @@
       $('#dashGroup').textContent = 'GUEST SESSION';
       $('#dashName').textContent = '访客';
       $('#dashTitle').textContent = '仅可访问公开资料';
-      $('#dashClearance').textContent = 'Lv.0 · 访客';
+      $('#dashClearance').textContent = T.levelNames[0];
       $('#dashLoc').textContent = '外部节点';
       $('#dashTasks').innerHTML = ['浏览终末地工业公开资料', '查看开放岗位并准备“动机陈述”'].map(t => `<li>${t}</li>`).join('');
     }
@@ -138,6 +234,8 @@
 
   $('#logoutBtn').addEventListener('click', () => {
     if (!$('#remember').checked) codeIn.value = '';
+    session = null;
+    document.body.classList.remove('signed-in');
     show('viewLogin');
     codeIn.focus();
   });
