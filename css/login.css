@@ -168,3 +168,12 @@
   .file { grid-template-columns: 1fr; gap: 4px; }
   .mail__read, .file__read { padding: 18px 16px 22px; }
 }
+
+/* ===================== RELAY-00 ===================== */
+.mail__read p.ghost { color: #fff; margin-bottom: 0; font-family: var(--f-mono); font-size: 13px; }
+.mail__read p.ghost:first-of-type { margin-top: 36px; }
+.mail__read p.ghost::selection { background: var(--y); color: var(--ink); }
+.mail__read .mail__void { color: #aaa; font-style: italic; }
+.file__relay { margin-top: 6px; color: #888; min-height: 1.6em; }
+.file__relay b { color: #b33; }
+.file__seal { margin-top: 16px; padding: 10px 14px; background: var(--ink); color: var(--y); }

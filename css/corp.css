@@ -490,3 +490,9 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+/* ===================== RELAY-00：撤回的通报 ===================== */
+.newslist li.withdrawn b { text-decoration: line-through; text-decoration-color: #b33; text-decoration-thickness: 2px; color: #777; }
+.newslist li.withdrawn .tag, .article__meta .tag--withdrawn { background: #b33; color: #fff; }
+.article__withdrawn { margin-top: 28px; padding: 12px 16px; border: 1px dashed #b33; color: #b33; }
+.lost .term .relayhint { color: #fff000; }

@@ -107,6 +107,7 @@
       await sleep(260 + Math.random() * 220);
     }
     await sleep(400);
+    applyRelay(await relayReady);
     renderDash(op);
     show('viewDash');
     document.body.classList.add('signed-in');
@@ -114,7 +115,28 @@
 
   /* ---------------- terminal tabs ---------------- */
   const T = window.TERMINAL;
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------------- RELAY-00（ARG，见 tools/arg/README.md） ---------------- */
+  console.log('%c[RELAY-00]%c 有人在读那份报告。\n想找到我，就去问那些不被允许进门的机器人。',
+    'background:#fff000;color:#000;font-weight:bold;padding:2px 6px', 'color:#2fa84f;font-size:13px');
+  const relayReady = window.RELAY ? window.RELAY.load().catch(() => null) : Promise.resolve(null);
+  let relayApplied = false;
+  // 把解开的加密内容并入终端：佩丽卡的空白邮件、结局的档案与邮件
+  function applyRelay(st) {
+    if (relayApplied || !st) return;
+    relayApplied = true;
+    const ov = st.overlays;
+    if (ov['mail-blank']) T.mail.push(ov['mail-blank']);
+    for (const id of ['ending-open', 'ending-seal']) {
+      const e = ov[id];
+      if (!e) continue;
+      if (e.mail) T.mail.unshift(e.mail);
+      if (e.file) T.files.unshift(e.file);
+      if (e.sealFile) { const f = T.files.find(x => x.code === e.sealFile); if (f) f.seal = e.sealNote; }
+    }
+  }
+
+  const esc =s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let session = null;
 
   $('#dashTabs').addEventListener('click', e => {
@@ -150,7 +172,8 @@
       <button class="back mono" data-back>← 返回收件箱</button>
       <p class="mono">FROM ${esc(m.from)} · ${esc(m.sender)} · ${m.time}</p>
       <h3>${esc(m.subject)}</h3>
-      ${m.body.map(p => `<p>${esc(p)}</p>`).join('')}`;
+      ${m.body.map(p => `<p${m.ghost ? ' class="mail__void"' : ''}>${esc(p)}</p>`).join('')}
+      ${(m.ghost || []).map(p => `<p class="ghost">${esc(p)}</p>`).join('')}`;
     $('#mailList').hidden = true;
     $('#mailRead').hidden = false;
   });
@@ -194,10 +217,26 @@
       <p class="mono">${f.code} · CLASSIFIED · 读取权限 ${T.levelNames[session.level]}</p>
       <h3>${esc(f.title)}</h3>
       <p class="file__body">${redact(f.body, session.level)}</p>
-      <p class="file__foot mono">本档案的访问已记录。</p>`;
+      ${f.seal ? `<p class="file__seal mono">${esc(f.seal)}</p>` : ''}
+      <p class="file__foot mono">${esc(f.foot || '本档案的访问已记录。')}</p>
+      ${f.code === 'EF-ARC-0001' ? '<p class="file__relay mono" id="fileRelay"></p>' : ''}`;
     $('#fileList').hidden = true;
     $('#fileRead').hidden = false;
+    if (f.code === 'EF-ARC-0001') relayTrace();
   });
+  // ARG 入口线索：读事故报告时，访问记录被转发到一个未登记的节点
+  async function relayTrace() {
+    await sleep(2200);
+    const el = $('#fileRelay');
+    if (!el) return;
+    const text = '▍访问记录已同步至 RELAY-00 · 节点未登记于帝江号协议网络';
+    for (let i = 1; i <= text.length; i++) {
+      if (!el.isConnected) return;
+      el.textContent = text.slice(0, i);
+      await sleep(28);
+    }
+    el.innerHTML = esc(text).replace('RELAY-00', '<b>RELAY-00</b>');
+  }
   $('#fileRead').addEventListener('click', e => {
     if (e.target.closest('[data-back]')) { $('#fileRead').hidden = true; $('#fileList').hidden = false; }
   });

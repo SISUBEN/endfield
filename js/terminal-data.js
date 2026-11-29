@@ -1,4 +1,5 @@
 // 员工终端内容：内部邮件、任务简报、机密档案。
+// 注意：ARG 第 3 关的书本密码引用了下方 files 中涂黑段落的顺序与字位，修改前先看 tools/arg/README.md，改完运行 node tools/arg/test.mjs。
 // 均为依据 BWIKI 人事简述与官网世界观改写的同人虚构内容。
 //
 // 收件范围 to：'*' 所有登录干员；组名（见 CORP.staffGroups）；或干员名。

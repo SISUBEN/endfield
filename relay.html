@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>RELAY-00</title>
+  <link rel="icon" type="image/svg+xml" href="assets/endfield-industries.svg">
+  <meta name="theme-color" content="#070807">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/relay.css">
+</head>
+<body>
+<!-- 中继不会说谎。它只会重复。 -->
+<main class="relay">
+  <header class="relay__head">
+    <p class="relay__id">RELAY-00 <span>// 协议回收部门 · 中央基地 · 应急中继</span></p>
+    <ul class="relay__status">
+      <li>主站 <b class="bad">● 失联</b> 第 <b id="days">—</b> 日</li>
+      <li>中继 <b class="ok" id="relayState">● 广播中</b></li>
+      <li id="clock">--:--:-- UTC</li>
+    </ul>
+  </header>
+
+  <section class="beacon" id="beacon">
+    <div class="lamp" id="lamp" aria-hidden="true"></div>
+    <div class="beacon__text">
+      <p class="dim">SIGNAL · <span id="signalState">REPEATING</span></p>
+      <p id="beaconLine">中继正在重复一段信号。</p>
+      <button class="ghostbtn" id="audioBtn" type="button">▶ 开启监听音频</button>
+    </div>
+  </section>
+
+  <section class="log" id="log" aria-live="polite"></section>
+
+  <section class="prompt" id="prompt">
+    <p class="prompt__q" id="promptText"></p>
+    <div class="prompt__media" id="promptMedia"></div>
+    <form class="prompt__form" id="answerForm" autocomplete="off">
+      <label for="answer">&gt;</label>
+      <input id="answer" type="text" spellcheck="false" autocapitalize="off" placeholder="输入应答">
+      <button type="submit">回传</button>
+    </form>
+    <p class="prompt__fb" id="feedback" role="status"></p>
+    <div class="hints">
+      <button class="ghostbtn" id="hintBtn" type="button">请求提示</button>
+      <ol id="hintList"></ol>
+    </div>
+  </section>
+
+  <footer class="relay__foot">
+    <span id="progress">片段 0 / 4</span>
+    <button class="ghostbtn" id="resetBtn" type="button">清除本机记录</button>
+    <span class="dim">《明日方舟：终末地》同人解谜 · 非官方 · 进度只保存在本机浏览器</span>
+  </footer>
+</main>
+
+<script src="js/relay-data.js"></script>
+<script src="js/relay-core.js"></script>
+<script src="js/relay.js"></script>
+</body>
+</html>

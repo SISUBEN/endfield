@@ -46,17 +46,25 @@
 
   /* ================= news ================= */
   if (page === 'news') {
+    // RELAY-00：解开第 1 关后，被撤回的通报会出现在列表末尾（内容是密文，见 js/relay-core.js）
+    const relay = window.RELAY ? window.RELAY.load().catch(() => null) : Promise.resolve(null);
+    relay.then(st => renderNews(st && st.overlays['news-withdrawn']));
+  }
+  function renderNews(withdrawn) {
+    const news = withdrawn ? [...C.news, withdrawn] : C.news;
     const tags = ['全部', ...new Set(C.news.map(n => n.tag))];
     if (id) {
-      const i = C.news.findIndex(n => n.no === id);
+      const i = news.findIndex(n => n.no === id);
       if (i < 0) return notFound('新闻', 'news.html', '返回新闻中心');
-      const n = C.news[i], prev = C.news[i - 1], next = C.news[i + 1];
+      const n = news[i], prev = news[i - 1], next = news[i + 1];
+      const isW = n === withdrawn;
       setHead(n.title, n.body, `<a href="news.html">新闻中心</a> / ${n.no}`);
       $('.page-hero').classList.add('page-hero--article');
       body.innerHTML = `
         <article class="article">
-          <p class="article__meta mono"><span class="tag">${n.tag}</span> ${n.no} · 终末地工业 新闻办公室</p>
-          ${n.paras.map(p => `<p>${p}</p>`).join('')}
+          <p class="article__meta mono"><span class="tag${isW ? ' tag--withdrawn' : ''}">${n.tag}</span> ${n.no} · 终末地工业 新闻办公室</p>
+          ${n.paras.map(p => `<p>${esc(p)}</p>`).join('')}
+          ${isW ? `<p class="article__withdrawn mono">${esc(n.withdrawn)}</p>` : ''}
           <p class="article__end mono">— END —<br>媒体垂询请通过帝江号协议通讯频段联系终末地官方发言人。</p>
           <nav class="article__nav">
             ${prev ? `<a href="news.html?id=${prev.no}"><small class="mono">← 上一篇</small>${prev.title}</a>` : '<span></span>'}
@@ -68,8 +76,8 @@
     body.innerHTML = `
       <section class="block">
         <div class="chips" id="newsTags">${tags.map((t, k) => `<button class="${k ? '' : 'active'}" data-t="${t}">${t}</button>`).join('')}</div>
-        <ul class="newslist">${C.news.map(n => `
-          <li data-t="${n.tag}"><a href="news.html?id=${n.no}">
+        <ul class="newslist">${news.map(n => `
+          <li data-t="${n.tag}"${n === withdrawn ? ' class="withdrawn"' : ''}><a href="news.html?id=${n.no}">
             <span class="newslist__meta"><span class="tag mono">${n.tag}</span><span class="mono">${n.no}</span></span>
             <span class="newslist__body"><b>${n.title}</b><span>${n.body}</span></span>
             <i>→</i></a></li>`).join('')}
@@ -157,7 +165,10 @@
   if (page === '404') {
     body.innerHTML = `
       <section class="block lost">
-        <div class="term">&gt; RESOLVE ${esc(location.pathname)}<br>&gt; LOOKUP ............ <span class="err">NOT FOUND</span><br>&gt; SUGGEST ROUTE ..... OK</div>
+        <div class="term">&gt; RESOLVE ${esc(location.pathname)}<br>&gt; LOOKUP ............ <span class="err">NOT FOUND</span><br>${
+          /relay/i.test(location.pathname)
+            ? '&gt; NODE RELAY-00 ...... <span class="err">UNREGISTERED</span><br><span class="relayhint">&gt; 你要找的节点不叫这个名字。机器人知道它的完整地址。</span>'
+            : '&gt; SUGGEST ROUTE ..... OK'}</div>
         <div class="lost__links">
           <a class="btn btn--y" href="index.html"><span>返回首页</span><i>→</i></a>
           <a class="btn btn--ink" href="products.html"><span>产品与技术</span><i>→</i></a>

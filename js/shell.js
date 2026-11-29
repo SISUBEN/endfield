@@ -1,3 +1,9 @@
+// ARG 入口线索（见 tools/arg/README.md）：打开浏览器控制台的人会看到这段话
+function relayWhisper() {
+  console.log('%c[RELAY-00]%c 有人在读那份报告。\n想找到我，就去问那些不被允许进门的机器人。',
+    'background:#fff000;color:#000;font-weight:bold;padding:2px 6px', 'color:#9fe8a8;font-size:13px');
+}
+
 // 各页面共用的顶栏、导航、页脚与弹窗。页面里放 <div id="shellTop"></div> 与 <div id="shellBottom"></div>，
 // 并在 <body data-page="..."> 写明当前页（home / products / news / careers / 404）。
 window.EF = (() => {
@@ -158,6 +164,8 @@ window.EF = (() => {
     }), { threshold: 0.06 });
     $$('.reveal').forEach(el => rv.observe(el));
   }
+
+  relayWhisper();
 
   return { $, $$, esc, page, openModal, closeModal, openModel, openFilm, applyModal, reveal };
 })();

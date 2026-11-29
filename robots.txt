@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /relay.html
 
 Sitemap: https://endfield-industries.com/sitemap.xml
