@@ -7,6 +7,7 @@ window.EF = (() => {
   const page = document.body.dataset.page || 'home';
   const home = page === 'home';
   const DISCORD = 'https://discord.gg/Xm66BY5gPT';
+  const ix = n => String(n).padStart(2, '0');
 
   // 首页内的锚点在首页上直接滚动，在子页面上跳回首页
   const toHome = hash => (home ? '' : 'index.html') + hash;
@@ -27,55 +28,68 @@ window.EF = (() => {
 
   $('#shellTop').outerHTML = `
     <div class="utility mono">
-      <span>帝江号协议网络 · <b class="ok">● ONLINE</b></span>
+      <span class="utility__left">
+        <span class="utility__seg"><i class="ef-led"></i>帝江号协议网络</span>
+        <span class="utility__seg"><b class="ok">ONLINE</b></span>
+        <span class="utility__seg utility__code">EF-NET / CH.01</span>
+      </span>
       <span class="utility__right">
-        <span id="utcClock">00:00:00 UTC</span>
-        <button class="lang" id="langBtn">中文 / EN</button>
-        <a class="discord-link" href="${DISCORD}" target="_blank" rel="noopener">DISCORD ↗</a>
+        <span class="utility__seg utility__clock"><em>UTC</em><b id="utcClock">00:00:00</b></span>
+        <button class="utility__seg lang" id="langBtn">中文 / EN</button>
+        <a class="utility__seg discord-link" href="${DISCORD}" target="_blank" rel="noopener">DISCORD ↗</a>
         <a class="terminal" href="login.html">员工终端 ▸</a>
       </span>
     </div>
     <header class="nav" id="nav">
       ${brand()}
       <nav class="nav__links" id="navLinks">
-        ${links.map(l => `<a href="${l.href}"${l.page === page ? ' class="active" aria-current="page"' : ''}>${l.label}</a>`).join('')}
+        ${links.map((l, i) => `<a href="${l.href}"${l.page === page ? ' class="active" aria-current="page"' : ''}><i class="nav__ix" aria-hidden="true">${ix(i + 1)}</i>${l.label}</a>`).join('')}
+        <a href="${toHome('#contact')}" class="nav__m"><i class="nav__ix" aria-hidden="true">${ix(links.length + 1)}</i>联系我们</a>
       </nav>
       <a href="${toHome('#contact')}" class="nav__cta">联系我们</a>
-      <button class="burger" id="burger" aria-label="菜单"><i></i><i></i></button>
+      <button class="burger" id="burger" aria-label="菜单" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
     </header>`;
 
   $('#shellBottom').outerHTML = `
     <footer class="footer">
+      <div class="ef-hazard footer__hazard" aria-hidden="true"></div>
       <div class="footer__top">
         ${brand('brand--light')}
         <p class="footer__motto">在这片历尽沧桑，而又发生着崭新变化的大地上，该做出你的选择了。</p>
       </div>
+      <p class="footer__word" aria-hidden="true">ENDFIELD INDUSTRIES</p>
       <div class="footer__cols">
-        <div><h4>公司</h4><a href="${toHome('#about')}">关于我们</a><a href="${toHome('#organization')}">组织架构</a><a href="${toHome('#people')}">人员名录</a><a href="${toHome('#partners')}">合作伙伴</a></div>
-        <div><h4>业务</h4><a href="products.html#aic">集成工业系统</a><a href="products.html#pcr">协议核心</a><a href="products.html#xrg">息壤工业</a><a href="products.html">全部产品</a></div>
-        <div><h4>资讯</h4><a href="news.html">新闻中心</a><a href="news.html#films">企业影像</a><a href="careers.html">加入我们</a><a href="login.html">员工终端</a></div>
-        <div><h4>站点</h4><a href="archive.html">塔卫二档案馆</a><a href="${DISCORD}" target="_blank" rel="noopener">Discord 社区 ↗</a><a href="https://wiki.biligame.com/zmd/" target="_blank" rel="noopener">BWIKI ↗</a><a href="https://endfield.hypergryph.com/" target="_blank" rel="noopener">游戏官网 ↗</a></div>
+        <div><h4><i>01</i>公司</h4><a href="${toHome('#about')}">关于我们</a><a href="${toHome('#organization')}">组织架构</a><a href="${toHome('#people')}">人员名录</a><a href="${toHome('#partners')}">合作伙伴</a></div>
+        <div><h4><i>02</i>业务</h4><a href="products.html#aic">集成工业系统</a><a href="products.html#pcr">协议核心</a><a href="products.html#xrg">息壤工业</a><a href="products.html">全部产品</a></div>
+        <div><h4><i>03</i>资讯</h4><a href="news.html">新闻中心</a><a href="news.html#films">企业影像</a><a href="careers.html">加入我们</a><a href="login.html">员工终端</a></div>
+        <div><h4><i>04</i>站点</h4><a href="archive.html">塔卫二档案馆</a><a href="${DISCORD}" target="_blank" rel="noopener">Discord 社区 ↗</a><a href="https://wiki.biligame.com/zmd/" target="_blank" rel="noopener">BWIKI ↗</a><a href="https://endfield.hypergryph.com/" target="_blank" rel="noopener">游戏官网 ↗</a></div>
       </div>
       <div class="footer__legal mono">
         <span>© ENDFIELD INDUSTRIES LTD. · TALOS-II</span>
         <a class="footer__game" href="https://endfield.hypergryph.com/" target="_blank" rel="noopener" aria-label="明日方舟：终末地 游戏官网"><i class="footer__emblem"></i></a>
-        <span>本站为《明日方舟：终末地》同人创作的虚构企业网站，非官方，与上海鹰角网络科技有限公司无关。游戏设定、立绘与影像版权归鹰角网络所有。</span>
+        <span class="footer__fan"><b class="ef-fan">UNOFFICIAL FAN SITE</b><span>本站为《明日方舟：终末地》同人创作的虚构企业网站，非官方，与上海鹰角网络科技有限公司无关。游戏设定、立绘与影像版权归鹰角网络所有。</span></span>
+      </div>
+      <div class="footer__base mono">
+        <span>EF-WEB // END OF PAGE</span>
+        <a href="#top">TOP ↑</a>
       </div>
     </footer>
     <div class="modal" id="modal" aria-hidden="true">
-      <div class="modal__box">
+      <div class="modal__box modal__box--win">
+        <div class="modal__bar" aria-hidden="true"><i class="ef-led ef-led--warn"></i><span>EF-SYS // DIALOG</span><i class="ef-barcode"></i></div>
         <button class="modal__close" id="modalClose" aria-label="关闭">✕</button>
         <div id="modalBody"></div>
       </div>
     </div>`;
 
   /* ---------------- clock & nav ---------------- */
-  const tick = () => { $('#utcClock').textContent = new Date().toISOString().slice(11, 19) + ' UTC'; };
+  const tick = () => { $('#utcClock').textContent = new Date().toISOString().slice(11, 19); };
   tick(); setInterval(tick, 1000);
 
   const nav = $('#nav'), burger = $('#burger');
-  burger.addEventListener('click', () => { nav.classList.toggle('open'); burger.classList.toggle('open'); });
-  $$('#navLinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.classList.remove('open'); }));
+  const setMenu = open => { nav.classList.toggle('open', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); };
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
 
   if (home) {
@@ -152,7 +166,14 @@ window.EF = (() => {
   }
 
   function reveal(selector) {
+    // 没有 IntersectionObserver 时不隐藏任何内容
+    if (!('IntersectionObserver' in window)) return;
     $$(selector).forEach(el => el.classList.add('reveal'));
+    // 保险：观察器若迟迟没有回调，已在视口内的内容直接显示
+    setTimeout(() => $$('.reveal:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+    }), 1200);
     const rv = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
     }), { threshold: 0.06 });

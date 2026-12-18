@@ -1,0 +1,152 @@
+/* =====================================================================
+   KIT — 全站共用的设计变量与工业 HUD 小零件。
+   在 fonts.css 之后、各页面自己的样式之前加载。
+   这里只放变量和可选用的 .ef-* 零件，不改动任何页面已有的类。
+   ===================================================================== */
+
+:root {
+  /* ---- colour ---- */
+  --ef-yellow: #fff000;
+  --ef-yellow-deep: #d9cc00;
+  --ef-yellow-soft: rgba(255, 240, 0, .14);
+  --ef-ink: #0e0e0e;
+  --ef-carbon: #141414;
+  --ef-carbon-2: #1b1b1b;
+  --ef-carbon-3: #262626;
+  --ef-paper: #f1f1ed;
+  --ef-paper-2: #e5e5df;
+  --ef-paper-3: #d3d3cc;
+  --ef-steel: #8c9093;
+  --ef-mute: #5b5b56;        /* 浅底上的次级文字 */
+  --ef-mute-dark: #8d8d88;   /* 深底上的次级文字 */
+  --ef-alert: #e8442e;
+  --ef-ok: #38c46c;
+  --ef-data: #6fd3ff;
+  --ef-line: rgba(14, 14, 14, .16);
+  --ef-line-2: rgba(14, 14, 14, .42);
+  --ef-line-dark: rgba(255, 255, 255, .13);
+  --ef-line-dark-2: rgba(255, 255, 255, .34);
+
+  /* ---- type ---- */
+  --ef-f-cn: 'Noto Sans SC', system-ui, sans-serif;
+  --ef-f-en: 'Barlow Condensed', 'Noto Sans SC', sans-serif;
+  --ef-f-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ef-fs-micro: 10px;
+  --ef-fs-label: 11px;
+  --ef-fs-body: 15px;
+  --ef-fs-lead: 17px;
+  --ef-fs-h3: 20px;
+  --ef-fs-h2: clamp(34px, 4.2vw, 58px);
+  --ef-fs-h1: clamp(40px, 6.4vw, 96px);
+  --ef-fs-ghost: clamp(96px, 15vw, 220px);
+  --ef-track-label: .14em;
+  --ef-track-wide: .32em;
+  --ef-track-cn: .04em;
+
+  /* ---- space & shape ---- */
+  --ef-u: 8px;
+  --ef-cut: 12px;            /* 切角大小 */
+  --ef-bracket: 10px;        /* 角标长度 */
+  --ef-hair: 1px;
+  --ef-bar: 3px;
+
+  /* ---- motion ---- */
+  --ef-ease: cubic-bezier(.7, 0, .2, 1);
+  --ef-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ef-fast: .18s;
+  --ef-dur: .38s;
+  --ef-slow: .8s;
+}
+
+/* ---------- global niceties ---------- */
+:focus-visible { outline: 2px solid var(--ef-yellow); outline-offset: 2px; box-shadow: 0 0 0 4px var(--ef-ink); }
+html { scrollbar-color: var(--ef-carbon-3) var(--ef-paper-2); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ef-paper-2); }
+::-webkit-scrollbar-thumb { background: var(--ef-carbon-3); border: 2px solid var(--ef-paper-2); }
+::-webkit-scrollbar-thumb:hover { background: var(--ef-ink); }
+
+/* ---------- 文字零件 ---------- */
+/* 微型标签：编号、坐标、状态字 */
+.ef-label { font-family: var(--ef-f-mono); font-size: var(--ef-fs-label); letter-spacing: var(--ef-track-label); text-transform: uppercase; font-weight: 400; line-height: 1.4; }
+.ef-label--micro { font-size: var(--ef-fs-micro); }
+.ef-label--wide { letter-spacing: var(--ef-track-wide); }
+/* 英文大字：Barlow Condensed 全大写 */
+.ef-display { font-family: var(--ef-f-en); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; line-height: .9; }
+/* 幽灵编号：描边的大数字，垫在标题后面 */
+.ef-ghost { font-family: var(--ef-f-en); font-weight: 800; font-size: var(--ef-fs-ghost); line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--ef-line-2); pointer-events: none; user-select: none; }
+.ef-on-dark .ef-ghost, .ef-ghost--dark { -webkit-text-stroke-color: var(--ef-line-dark-2); }
+/* 黄色标签片 */
+.ef-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; background: var(--ef-yellow); color: var(--ef-ink); font-family: var(--ef-f-mono); font-size: var(--ef-fs-label); font-weight: 600; letter-spacing: .08em; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); }
+.ef-tag--ink { background: var(--ef-ink); color: var(--ef-yellow); }
+.ef-tag--line { background: none; color: inherit; clip-path: none; border: 1px solid currentColor; }
+/* 状态灯 */
+.ef-led { display: inline-block; width: 6px; height: 6px; background: var(--ef-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ef-ok) 22%, transparent); animation: ef-pulse 2.4s var(--ef-ease) infinite; vertical-align: middle; }
+.ef-led--warn { background: var(--ef-yellow); box-shadow: 0 0 0 3px var(--ef-yellow-soft); }
+.ef-led--alert { background: var(--ef-alert); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ef-alert) 22%, transparent); }
+@keyframes ef-pulse { 50% { opacity: .35; } }
+
+/* ---------- 面板零件 ---------- */
+/* 四角角标。颜色用 --ef-bk，长度用 --ef-bracket。只占 background，不占伪元素。 */
+.ef-frame {
+  --ef-bk: currentColor;
+  background-image:
+    linear-gradient(var(--ef-bk), var(--ef-bk)), linear-gradient(var(--ef-bk), var(--ef-bk)),
+    linear-gradient(var(--ef-bk), var(--ef-bk)), linear-gradient(var(--ef-bk), var(--ef-bk)),
+    linear-gradient(var(--ef-bk), var(--ef-bk)), linear-gradient(var(--ef-bk), var(--ef-bk)),
+    linear-gradient(var(--ef-bk), var(--ef-bk)), linear-gradient(var(--ef-bk), var(--ef-bk));
+  background-repeat: no-repeat;
+  background-size:
+    var(--ef-bracket) 1px, 1px var(--ef-bracket), var(--ef-bracket) 1px, 1px var(--ef-bracket),
+    var(--ef-bracket) 1px, 1px var(--ef-bracket), var(--ef-bracket) 1px, 1px var(--ef-bracket);
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+}
+/* 切角（右下 / 左上+右下） */
+.ef-cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--ef-cut)), calc(100% - var(--ef-cut)) 100%, 0 100%); }
+.ef-cut--both { clip-path: polygon(var(--ef-cut) 0, 100% 0, 100% calc(100% - var(--ef-cut)), calc(100% - var(--ef-cut)) 100%, 0 100%, 0 var(--ef-cut)); }
+/* 警示斜纹条 */
+.ef-hazard { height: 6px; background: repeating-linear-gradient(-45deg, var(--ef-yellow) 0 8px, var(--ef-ink) 8px 16px); }
+.ef-hazard--v { height: auto; width: 6px; }
+/* 刻度尺：横向细刻度 */
+.ef-ticks { height: 8px; background:
+  repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px) 0 100% / 100% 4px no-repeat,
+  repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 40px) 0 100% / 100% 8px no-repeat; opacity: .45; }
+/* 假条码 */
+.ef-barcode { display: inline-block; width: 72px; height: 18px; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 6px, transparent 6px 7px, currentColor 7px 8px, transparent 8px 12px); opacity: .7; }
+/* 点阵 / 线格底纹（加在容器上） */
+.ef-dots { background-image: radial-gradient(var(--ef-line-2) 1px, transparent 1.2px); background-size: 16px 16px; }
+.ef-dots--dark { background-image: radial-gradient(var(--ef-line-dark-2) 1px, transparent 1.2px); }
+.ef-gridlines { background-image: linear-gradient(var(--ef-line) 1px, transparent 1px), linear-gradient(90deg, var(--ef-line) 1px, transparent 1px); background-size: 48px 48px; }
+.ef-gridlines--dark { background-image: linear-gradient(var(--ef-line-dark) 1px, transparent 1px), linear-gradient(90deg, var(--ef-line-dark) 1px, transparent 1px); }
+/* 扫描线薄层 */
+.ef-scanlines { background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .14) 3px 4px); }
+/* 十字准星标记 */
+.ef-cross { position: relative; display: inline-block; width: 11px; height: 11px; }
+.ef-cross::before, .ef-cross::after { content: ''; position: absolute; background: currentColor; }
+.ef-cross::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.ef-cross::after { left: 0; top: 5px; width: 11px; height: 1px; }
+/* 分隔线：左端黄色粗段 + 右端小刻度 */
+.ef-rule { position: relative; height: 1px; background: var(--ef-line-2); }
+.ef-rule::before { content: ''; position: absolute; left: 0; top: -1px; width: 96px; height: 3px; background: var(--ef-yellow); }
+.ef-rule::after { content: ''; position: absolute; right: 0; top: -4px; width: 1px; height: 9px; background: currentColor; }
+.ef-on-dark .ef-rule { background: var(--ef-line-dark-2); }
+
+/* ---------- 动效零件 ---------- */
+/* 悬停时一道光扫过。宿主需要 position: relative; overflow: hidden。 */
+.ef-sweep::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255, 240, 0, .16) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+.ef-sweep:hover::after { transform: translateX(120%); transition: transform .7s var(--ef-ease); }
+/* 横向跑马灯。结构：.ef-marquee > .ef-marquee__track > 两份相同内容 */
+.ef-marquee { overflow: hidden; white-space: nowrap; }
+.ef-marquee__track { display: inline-flex; gap: 48px; padding-right: 48px; animation: ef-marquee 38s linear infinite; }
+@keyframes ef-marquee { to { transform: translateX(-50%); } }
+/* 游标闪烁 */
+.ef-caret::after { content: '_'; animation: ef-blink 1s steps(1) infinite; }
+@keyframes ef-blink { 50% { opacity: 0; } }
+
+/* 同人站标识：任何页面都可以用，保持“非官方”说明清楚可见 */
+.ef-fan { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ef-f-mono); font-size: var(--ef-fs-micro); letter-spacing: var(--ef-track-label); text-transform: uppercase; padding: 3px 8px; border: 1px dashed currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ef-led, .ef-marquee__track, .ef-caret::after { animation: none !important; }
+  .ef-sweep::after { display: none; }
+}
