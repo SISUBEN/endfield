@@ -8,6 +8,7 @@
   <title>坐标丢失 · 终末地工业</title>
   <meta name="description" content="页面不存在。">
   <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/kit.css">
   <link rel="icon" type="image/svg+xml" href="assets/endfield-industries.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
@@ -22,19 +23,32 @@
   <meta property="og:image" content="https://endfield-industries.com/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/corp.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body data-page="404">
 
 <div id="shellTop"></div>
 
 <main id="top">
-  <section class="page-hero">
+  <section class="page-hero page-hero--lost">
+    <span class="page-hero__ghost" aria-hidden="true">404</span>
+    <span class="page-hero__frame ef-frame" aria-hidden="true"></span>
+    <aside class="page-hero__readout" aria-hidden="true">
+      <span class="page-hero__sec">SEC.00</span>
+      <dl>
+        <div><dt>REF</dt><dd id="heroRef">ERR-404</dd></div>
+        <div><dt>GRID</dt><dd>48 PX</dd></div>
+        <div><dt>LINK</dt><dd><i class="ef-led ef-led--alert"></i>LOST</dd></div>
+      </dl>
+      <span class="ef-barcode"></span>
+    </aside>
     <div class="page-hero__inner">
-      <p class="crumbs mono"><a href="index.html">终末地工业</a> / <span id="crumb">坐标丢失</span></p>
+      <p class="crumbs mono"><a href="index.html">终末地工业</a><i class="crumbs__sep" aria-hidden="true">/</i><span id="crumb">坐标丢失</span></p>
       <p class="eyebrow mono">ERROR 404 · SIGNAL LOST</p>
       <h1 id="pageTitle">坐标丢失</h1>
       <p class="page-hero__lead" id="pageLead">你请求的页面不在帝江号协议网络中。它可能已被迁移，或从未存在过。</p>
     </div>
+    <span class="page-hero__ruler ef-ticks" aria-hidden="true"></span>
   </section>
   <div id="pageBody" class="page-body"></div>
 </main>

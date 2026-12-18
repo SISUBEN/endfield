@@ -7,23 +7,30 @@
   const restart = (el, cls = 'fade-swap') => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
   /* ---------------- loader ---------------- */
+  // 时间驱动，不等待任何图片；另有硬超时与 CSS 兜底，保证不会卡住。
   document.body.classList.add('loading');
-  const logs = ['BOOT SEQUENCE // INIT', 'LINKING DIJIANG...', 'SYNC PROTOCOL CORE...', 'LOADING OPERATOR FILES...', 'CALIBRATING AIC...', 'READY.'];
-  let pct = 0;
+  const logLines = $$('#loaderLog li');
+  let pct = 0, booted = false;
+  const finishBoot = () => {
+    if (booted) return;
+    booted = true;
+    clearInterval(loadTimer);
+    $('#loader').classList.add('done');
+    document.body.classList.remove('loading');
+    try { scramble($('.home__title h1')); } catch (e) {}
+  };
   const loadTimer = setInterval(() => {
     pct = Math.min(100, pct + Math.random() * 9 + 2);
-    $('#loaderNum').textContent = Math.floor(pct);
-    $('#loaderFill').style.height = pct + '%';
-    $('#loaderLog').textContent = logs[Math.min(logs.length - 1, Math.floor(pct / 20))];
-    if (pct >= 100) {
-      clearInterval(loadTimer);
-      setTimeout(() => {
-        $('#loader').classList.add('done');
-        document.body.classList.remove('loading');
-        scramble($('.home__title h1'));
-      }, 350);
-    }
+    $('#loaderNum').textContent = String(Math.floor(pct)).padStart(3, '0');
+    $('#loaderFill').style.setProperty('--p', (pct / 100).toFixed(3));
+    const step = Math.min(logLines.length - 1, Math.floor(pct / 20));
+    logLines.forEach((li, j) => {
+      li.classList.toggle('on', j <= step);
+      li.classList.toggle('cur', j === step && pct < 100);
+    });
+    if (pct >= 100) { clearInterval(loadTimer); setTimeout(finishBoot, 350); }
   }, 60);
+  setTimeout(finishBoot, 4000);
 
   /* ---------------- text scramble ---------------- */
   const glyphs = '#@$%&*!?/\\<>[]01ΔΣΩ终末地';
@@ -45,6 +52,11 @@
   const tickerItems = D.notices.map(n => `<span>${n.cat === 'news' ? '◆' : '▲'} ${n.title}</span>`).join('');
   $('#ticker').innerHTML = tickerItems + tickerItems;
 
+  $('#stOps').textContent = pad(D.operators.length);
+  $('#stLore').textContent = pad(D.lore.length);
+  $('#stMedia').textContent = pad(D.media.length);
+  $('#stNotice').textContent = pad(D.notices.length);
+
   const clock = () => { $('#clock').textContent = new Date().toISOString().slice(11, 19) + ' UTC'; };
   clock(); setInterval(clock, 1000);
 
@@ -60,34 +72,68 @@
   /* ---------------- nav & scroll spy ---------------- */
   const secs = $$('.sec');
   const navLinks = $$('.sidenav__menu a');
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const i = secs.indexOf(e.target);
-      navLinks.forEach((a, j) => a.classList.toggle('active', i === j));
-      $('#indNum').textContent = pad(i + 1);
-      $('#indName').textContent = e.target.dataset.name;
+  const hasIO = 'IntersectionObserver' in window;
+  const indicator = $('#indicator');
+  const setSection = i => {
+    navLinks.forEach((a, j) => {
+      a.classList.toggle('active', i === j);
+      if (i === j) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
-  }, { threshold: 0.45 });
-  secs.forEach(s => spy.observe(s));
+    $('#indNum').textContent = $('#tbNum').textContent = pad(i + 1);
+    $('#indName').textContent = $('#tbName').textContent = secs[i].dataset.name;
+    indicator.style.setProperty('--ip', ((i + 1) / secs.length).toFixed(4));
+  };
+  // 以视口 45% 处的一条线判断当前分区：分区再高（手机上）也能命中
+  if (hasIO) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setSection(secs.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -55% 0px', threshold: 0 });
+    secs.forEach(s => spy.observe(s));
+  }
 
   const burger = $('#burger'), side = $('#sidenav');
-  burger.addEventListener('click', () => { burger.classList.toggle('open'); side.classList.toggle('open'); });
-  navLinks.forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); side.classList.remove('open'); }));
+  const setMenu = open => {
+    burger.classList.toggle('open', open);
+    side.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  burger.addEventListener('click', () => setMenu(!side.classList.contains('open')));
+  navLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => {
+    if (side.classList.contains('open') && !e.target.closest('#sidenav, #burger')) setMenu(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   $('#soundBtn').addEventListener('click', e => e.currentTarget.classList.toggle('on'));
 
   $$('.sec__head, .ops, .lore, .media, .ind, .notice').forEach(el => el.classList.add('reveal'));
-  const rv = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
-  }), { threshold: 0.08 });
-  $$('.reveal').forEach(el => rv.observe(el));
+  if (hasIO) {
+    const rv = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
+    }), { threshold: 0.08 });
+    $$('.reveal').forEach(el => rv.observe(el));
+    // 兜底：观察器没触发时，把已经在视口里的内容直接显示出来
+    const sweep = () => $$('.reveal:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+    setTimeout(sweep, 2500);
+    let sweepQueued = false;
+    addEventListener('scroll', () => {
+      if (sweepQueued) return;
+      sweepQueued = true;
+      setTimeout(() => { sweepQueued = false; sweep(); }, 700);
+    }, { passive: true });
+  } else {
+    $$('.reveal').forEach(el => el.classList.add('in'));
+  }
 
   /* ---------------- operators ---------------- */
   const OPS = D.operators;
   const starColor = { 6: '#ff8a00', 5: '#f2c500', 4: '#a68bff' };
   const statNames = ['力量', '敏捷', '智识', '意志'];
   $('#opTotal').textContent = pad(OPS.length);
+  $('#opShown').textContent = pad(OPS.length);
 
   const opList = $('#opList');
   opList.innerHTML = OPS.map((op, i) => `
@@ -105,6 +151,7 @@
   $$('#opFilter button').forEach(b => b.addEventListener('click', () => {
     $$('#opFilter button').forEach(x => x.classList.toggle('active', x === b));
     $$('button', opList).forEach(o => o.classList.toggle('hide', b.dataset.c !== '全部' && o.dataset.cls !== b.dataset.c));
+    $('#opShown').textContent = pad($$('button:not(.hide)', opList).length);
   }));
 
   let curOp = -1;
@@ -128,6 +175,7 @@
       $('#opBig').textContent = op.en || op.n;
       $('#opCode').textContent = `${op.cls} / ${op.elem} · ${'★'.repeat(op.star)}`;
       $('#opElemTag').textContent = op.elem;
+      $('#opRef').textContent = 'REF OP-' + String(i + 1).padStart(3, '0');
       $('#opIdx').textContent = pad(i + 1);
       $('#opStarTop').textContent = op.star + '★';
       $('#opName').textContent = op.n;
@@ -162,7 +210,7 @@
       <circle cx="400" cy="250" r="34" fill="${Y}" fill-opacity=".15"><animate attributeName="r" values="30;40;30" dur="3s" repeatCount="indefinite"/></circle>
       <circle cx="400" cy="250" r="12" fill="${Y}"/>
       <path d="M80 250 H120 M680 250 H740" stroke-dasharray="4 6"/></g>
-      <text x="400" y="420" fill="#777" font-family="JetBrains Mono" font-size="12" text-anchor="middle">GEOSTATIONARY ORBIT // TALOS-II</text>`,
+      <text x="400" y="420" fill="#8d8d88" font-family="JetBrains Mono" font-size="12" text-anchor="middle">GEOSTATIONARY ORBIT // TALOS-II</text>`,
     anchor: `<g fill="none" stroke="${Y}">
       <path d="M400 60 L400 300" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" values="0;-28" dur="1s" repeatCount="indefinite"/></path>
       <path d="M370 300 L400 240 L430 300 L400 380 Z" fill="#1a1a1a" stroke-width="2"/>
@@ -184,8 +232,8 @@
       ${Array.from({ length: 9 }, (_, i) => `<path d="M0 ${300 + i * 14} Q200 ${260 + i * 12 - (i % 2) * 30} 400 ${290 + i * 13} T800 ${280 + i * 14}"/>`).join('')}
       <path d="M150 300 L200 200 L230 240 L280 150 L340 300" fill="#1a1a1a" stroke="${Y}"/>
       <path d="M480 300 L540 220 L600 300" fill="#1a1a1a" stroke="#666"/></g>
-      <path d="M560 120 L640 120 L620 150 L580 150 Z" fill="#c03"/>
-      <text x="600" y="180" fill="#c03" font-family="JetBrains Mono" font-size="11" text-anchor="middle">HOSTILE</text>`
+      <path d="M560 120 L640 120 L620 150 L580 150 Z" fill="#e8442e"/>
+      <text x="600" y="180" fill="#e8442e" font-family="JetBrains Mono" font-size="11" text-anchor="middle">HOSTILE</text>`
   };
   const stage = $('#loreStage');
   stage.innerHTML = `<div class="scan"></div><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"></svg>

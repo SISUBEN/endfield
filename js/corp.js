@@ -3,6 +3,9 @@
   const S = window.SITE, C = window.CORP;
   const { $, $$, esc, openModel, openFilm } = window.EF;
   const NS = 'http://www.w3.org/2000/svg';
+  const ix = n => String(n).padStart(2, '0');
+  // 区块标题右端的小标签：区段编号 + 条目数
+  const setMeta = (id, label, n) => { const el = $(`#${id} .block__meta`); if (el) el.textContent = `SEC.${el.textContent.slice(4, 6)} // ${label} ${ix(n)}`; };
 
   /* ---------------- hero ---------------- */
   const reel = S.media.find(m => m.title.includes('一号简报'));
@@ -18,17 +21,23 @@
   });
   heroVideo.addEventListener('error', () => { hero.classList.remove('playing'); $('i', heroPlay).textContent = '▶'; });
 
-  $('#facts').innerHTML = C.facts.map(f =>
-    `<div class="fact"><small class="mono">${f.k}</small><b>${f.v}</b><span>${f.sub}</span></div>`).join('');
+  $('#facts').innerHTML = C.facts.map((f, i) =>
+    `<div class="fact"><span class="fact__ix" aria-hidden="true">${ix(i + 1)}</span><small class="mono">${f.k}</small><b>${f.v}</b><span class="fact__sub">${f.sub}</span></div>`).join('');
+
+  // 首屏下方的跑马灯：两份相同内容首尾相接
+  const tickerRun = ['ENDFIELD INDUSTRIES', 'TALOS-II', ...C.solutions.map(s => `${s.code} / ${esc(s.en)}`)].map(t => `<span>${t}</span>`).join('');
+  $('#ticker').innerHTML = `<div class="ef-marquee__track">${tickerRun}${tickerRun}</div>`;
 
   /* ---------------- about ---------------- */
   $('#timeline').innerHTML = C.history.map(h =>
-    `<li><span class="mono">PHASE ${h.step}</span><h3>${h.title}</h3><p>${h.text}</p></li>`).join('');
+    `<li><i class="tl__no" aria-hidden="true">${h.step}</i><span class="mono">PHASE ${h.step}</span><h3>${h.title}</h3><p>${h.text}</p></li>`).join('');
+  setMeta('about', 'PHASES', C.history.length);
 
   /* ---------------- solutions ---------------- */
   $('#solutionGrid').innerHTML = C.solutions.map((s, i) =>
-    `<button type="button" class="sol" data-i="${i}" aria-label="查看${s.title}三维模型"><span class="mono">${s.code}</span><h3>${s.title}</h3><small>${s.en}</small><p>${s.text}</p><em class="sol__view mono">查看模型 ▸</em></button>`).join('');
+    `<button type="button" class="sol" data-i="${i}" aria-label="查看${s.title}三维模型"><span class="sol__top"><span class="mono sol__code">${s.code}</span><span class="mono sol__ix" aria-hidden="true">${ix(i + 1)} / ${ix(C.solutions.length)}</span></span><h3>${s.title}</h3><small>${s.en}</small><p>${s.text}</p><em class="sol__view mono">查看模型 ▸</em></button>`).join('');
   $$('.sol').forEach(el => el.addEventListener('click', () => openModel(C.solutions[+el.dataset.i])));
+  setMeta('solutions', 'UNITS', C.solutions.length);
 
   const gl = $('#factory .grid-lines');
   for (let x = 0; x <= 640; x += 32) gl.insertAdjacentHTML('beforeend', `<line x1="${x}" y1="0" x2="${x}" y2="360"/>`);
@@ -66,33 +75,39 @@
   $('#deptGrid').innerHTML = C.departments.map(d =>
     `<div class="dept org__node"><small>${d.en}</small><b>${d.name}</b><p>${d.text}</p>${deptCount[d.name] ? `<span class="mono dept__count">在册干员 ${deptCount[d.name]} 名 →</span>` : ''}</div>`).join('');
 
+  setMeta('organization', 'DEPTS', C.departments.length);
+
   /* ---------------- people ---------------- */
   const opsByName = Object.fromEntries(S.operators.map(o => [o.n, o]));
   const people = Object.entries(C.staff).map(([n, [group, title]]) => ({ ...opsByName[n], group, title }));
   $('#peopleFilter').innerHTML = ['全部', ...C.staffGroups].map((g, i) =>
-    `<button class="${i ? '' : 'active'}" data-g="${g}">${g}</button>`).join('');
+    `<button class="${i ? '' : 'active'}" data-g="${g}">${g}<i aria-hidden="true">${ix(i ? people.filter(p => p.group === g).length : people.length)}</i></button>`).join('');
+  setMeta('people', 'RECORDS', people.length);
   $('#peopleGrid').innerHTML = people.map((p, i) =>
     `<button class="person" data-i="${i}" data-g="${p.group}" style="--ec:${S.elements[p.elem]}">
-      <div class="person__img"><img src="${p.avatar}" alt="${p.n}" loading="lazy"></div>
+      <div class="person__img"><img src="${p.avatar}" alt="${p.n}" loading="lazy"><span class="person__ix mono" aria-hidden="true">EF-P${ix(i + 1)}</span></div>
       <div class="person__body"><b>${p.n}</b><span>${p.title}</span><span class="mono">${p.group} · ${p.cls}</span></div>
     </button>`).join('');
   $$('#peopleFilter button').forEach(b => b.addEventListener('click', () => {
     $$('#peopleFilter button').forEach(x => x.classList.toggle('active', x === b));
     $$('.person').forEach(p => p.classList.toggle('hide', b.dataset.g !== '全部' && p.dataset.g !== b.dataset.g));
   }));
-  $$('.person').forEach(el => el.addEventListener('click', () => openDossier(people[+el.dataset.i])));
+  $$('.person').forEach(el => el.addEventListener('click', () => openDossier(people[+el.dataset.i], +el.dataset.i)));
   $('.dept__count')?.addEventListener('click', () => {
     $('#people').scrollIntoView();
     $('#peopleFilter [data-g="特种技术部门"]').click();
   });
 
   const drawer = $('#drawer');
-  function openDossier(p) {
-    const src = p.art || p.avatar;
+  function openDossier(p, i) {
+    const src = p.art || p.avatar, code = `EF-P${ix(i + 1)}`;
     $('#drawerBody').innerHTML = `
+      <div class="dossier__bar mono" aria-hidden="true"><i class="ef-led"></i><span>FILE // <b>${code}</b></span><i class="ef-barcode"></i></div>
       <div class="dossier__art" style="--ec:${S.elements[p.elem]}">
         <img src="${src}" alt="${p.n}" class="${p.art ? '' : 'is-avatar'}">
+        <span class="dossier__frame ef-frame" aria-hidden="true"></span>
         <span class="dossier__stamp mono">PERSONNEL FILE</span>
+        <span class="dossier__ref mono" aria-hidden="true">${code} / IMG 01</span>
       </div>
       <div class="dossier__body">
         <p class="mono">${p.group.toUpperCase()} · ${'★'.repeat(p.star)}</p>
@@ -123,10 +138,13 @@
   /* ---------------- partners ---------------- */
   $('#partnerGrid').innerHTML = C.partners.map(p =>
     `<div class="partner"><span class="mono">${p.en}</span><b>${p.name}</b><p>${p.text}</p></div>`).join('');
+  setMeta('partners', 'ENTRIES', C.partners.length);
 
   /* ---------------- newsroom（完整内容见 news.html） ---------------- */
   $('#newsList').innerHTML = C.news.map(n =>
     `<li><a href="news.html?id=${n.no}"><div><span class="tag mono">${n.tag}</span><span class="no mono">${n.no}</span></div><div><h3>${n.title}</h3><p>${n.body.slice(0, 44)}…</p></div><i>→</i></a></li>`).join('');
+
+  setMeta('newsroom', 'ITEMS', C.news.length);
 
   const films = S.media.slice(0, 5);
   $('#films').innerHTML = films.map((m, i) =>
@@ -139,9 +157,13 @@
       <a class="job__head" href="careers.html?id=${j.id}"><b>${j.title}</b><span>${j.dept}</span><span>${j.loc}</span><span>${j.type}</span><i>→</i></a>
     </div>`).join('');
 
+  setMeta('careers', 'OPEN', C.careers.length);
+
   /* ---------------- contact ---------------- */
   $('#offices').innerHTML = C.offices.map(o =>
     `<div class="office"><span class="mono">${o.en}</span><b>${o.name}</b><p>${o.text}</p></div>`).join('');
+
+  setMeta('contact', 'SITES', C.offices.length);
 
   window.EF.reveal('.block__head, .about, .solutions, .org, .people, .partners, .news, .careers, .offices');
 })();

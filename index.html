@@ -7,6 +7,7 @@
   <title>终末地工业 Endfield Industries Ltd.</title>
   <meta name="description" content="终末地工业——塔卫二技术承包商，集成工业系统与协议传送技术的开发者。（《明日方舟：终末地》同人虚构企业网站）">
   <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/kit.css">
   <link rel="icon" type="image/svg+xml" href="assets/endfield-industries.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
@@ -42,6 +43,20 @@
   <section class="hero">
     <video class="hero__video" id="heroVideo" muted loop playsinline preload="none"></video>
     <div class="hero__shade"></div>
+    <!-- HUD：纯装饰层，不接收点击 -->
+    <div class="hero__hud" aria-hidden="true">
+      <span class="hud__scan ef-scanlines"></span>
+      <i class="hud__bk hud__bk--tl"></i><i class="hud__bk hud__bk--tr"></i><i class="hud__bk hud__bk--bl"></i><i class="hud__bk hud__bk--br"></i>
+      <span class="hud__ruler"></span>
+      <span class="hud__ghost">TALOS-II</span>
+      <div class="hud__read mono">
+        <p><b>REF</b>EF-HOME / 00</p>
+        <p><b>FEED</b>BRIEFING 01</p>
+        <p><b>GRID</b>48 / 48</p>
+        <p><b>LINK</b><i class="ef-led"></i>STABLE</p>
+      </div>
+      <span class="hud__cross ef-cross"></span>
+    </div>
     <div class="hero__inner">
       <p class="eyebrow mono">ENDFIELD INDUSTRIES · TALOS-II</p>
       <h1>开拓塔卫二，<br>从一条产线开始。</h1>
@@ -53,17 +68,19 @@
     </div>
     <div class="hero__meta mono">
       <button class="hero__play" id="heroPlay"><i>▶</i><span>播放影像 · 塔卫二：一号简报</span></button>
-      <span>DIJIANG · GEOSTATIONARY</span>
+      <span class="hero__geo">DIJIANG · GEOSTATIONARY</span>
     </div>
   </section>
 
+  <div class="ticker ef-marquee mono" id="ticker" aria-hidden="true"></div>
   <section class="facts" id="facts"></section>
 
   <!-- ============ ABOUT ============ -->
-  <section class="block" id="about">
-    <header class="block__head">
-      <span class="block__no mono">01 / ABOUT</span>
+  <section class="block" id="about" data-sec="SEC.01 / ABOUT">
+    <header class="block__head" data-no="01">
+      <span class="block__no mono"><b>01</b>ABOUT</span>
       <h2>关于我们</h2>
+      <span class="block__meta mono" aria-hidden="true">SEC.01 / 08</span>
     </header>
     <div class="about">
       <div class="about__intro">
@@ -80,14 +97,17 @@
   </section>
 
   <!-- ============ SOLUTIONS ============ -->
-  <section class="block block--dark" id="solutions">
-    <header class="block__head">
-      <span class="block__no mono">02 / SOLUTIONS</span>
+  <section class="block block--dark" id="solutions" data-sec="SEC.02 / SOLUTIONS">
+    <header class="block__head" data-no="02">
+      <span class="block__no mono"><b>02</b>SOLUTIONS</span>
       <h2>业务与技术</h2>
+      <span class="block__meta mono" aria-hidden="true">SEC.02 / 08</span>
       <p class="block__desc">在荒地上建立完整的能源与技术生产线，是终末地工业现阶段的重点工作目标。</p>
     </header>
     <div class="solutions">
       <div class="solutions__viz">
+        <div class="viz__bar mono"><span><i class="ef-led"></i>LIVE DEMO // AIC</span><span>SIM-01 · 640 / 360</span></div>
+        <div class="viz__screen">
         <svg viewBox="0 0 640 360" id="factory">
           <defs>
             <pattern id="belt" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -105,11 +125,12 @@
           </g>
           <g id="items"></g>
         </svg>
-        <div class="readout mono">
-          <p>LIVE DEMO // AIC</p>
-          <p>THROUGHPUT <b id="tp">0</b>/min</p>
-          <p>POWER <b id="pw">0</b>%</p>
         </div>
+        <dl class="readout mono">
+          <div><dt>THROUGHPUT</dt><dd><b id="tp">0</b><i>/MIN</i></dd></div>
+          <div><dt>POWER</dt><dd><b id="pw">0</b><i>%</i></dd></div>
+          <div><dt>LINE</dt><dd><b>01</b><i>ACTIVE</i></dd></div>
+        </dl>
       </div>
       <div class="solutions__grid" id="solutionGrid"></div>
     </div>
@@ -117,10 +138,11 @@
   </section>
 
   <!-- ============ ORGANIZATION ============ -->
-  <section class="block" id="organization">
-    <header class="block__head">
-      <span class="block__no mono">03 / ORGANIZATION</span>
+  <section class="block" id="organization" data-sec="SEC.03 / ORGANIZATION">
+    <header class="block__head" data-no="03">
+      <span class="block__no mono"><b>03</b>ORGANIZATION</span>
       <h2>组织架构</h2>
+      <span class="block__meta mono" aria-hidden="true">SEC.03 / 08</span>
     </header>
     <div class="org">
       <div class="org__top">
@@ -131,10 +153,11 @@
   </section>
 
   <!-- ============ PEOPLE ============ -->
-  <section class="block block--gray" id="people">
-    <header class="block__head">
-      <span class="block__no mono">04 / PEOPLE</span>
+  <section class="block block--gray" id="people" data-sec="SEC.04 / PEOPLE">
+    <header class="block__head" data-no="04">
+      <span class="block__no mono"><b>04</b>PEOPLE</span>
       <h2>人员名录</h2>
+      <span class="block__meta mono" aria-hidden="true">SEC.04 / 08</span>
       <p class="block__desc">终末地工业在职及合作派驻干员。人事简述由人力资源事务部提供。</p>
     </header>
     <div class="people__filter" id="peopleFilter"></div>
@@ -142,20 +165,22 @@
   </section>
 
   <!-- ============ PARTNERS ============ -->
-  <section class="block" id="partners">
-    <header class="block__head">
-      <span class="block__no mono">05 / PARTNERS</span>
+  <section class="block" id="partners" data-sec="SEC.05 / PARTNERS">
+    <header class="block__head" data-no="05">
+      <span class="block__no mono"><b>05</b>PARTNERS</span>
       <h2>合作伙伴</h2>
+      <span class="block__meta mono" aria-hidden="true">SEC.05 / 08</span>
       <p class="block__desc">塔卫二的开拓者们隶属于不同的国家与组织，合作与竞争已成为常态。</p>
     </header>
     <div class="partners" id="partnerGrid"></div>
   </section>
 
   <!-- ============ NEWSROOM ============ -->
-  <section class="block block--dark" id="newsroom">
-    <header class="block__head">
-      <span class="block__no mono">06 / NEWSROOM</span>
+  <section class="block block--dark" id="newsroom" data-sec="SEC.06 / NEWSROOM">
+    <header class="block__head" data-no="06">
+      <span class="block__no mono"><b>06</b>NEWSROOM</span>
       <h2>新闻中心</h2>
+      <span class="block__meta mono" aria-hidden="true">SEC.06 / 08</span>
     </header>
     <div class="news">
       <ul class="news__list" id="newsList"></ul>
@@ -168,10 +193,11 @@
   </section>
 
   <!-- ============ CAREERS ============ -->
-  <section class="block" id="careers">
-    <header class="block__head">
-      <span class="block__no mono">07 / CAREERS</span>
+  <section class="block" id="careers" data-sec="SEC.07 / CAREERS">
+    <header class="block__head" data-no="07">
+      <span class="block__no mono"><b>07</b>CAREERS</span>
       <h2>加入我们</h2>
+      <span class="block__meta mono" aria-hidden="true">SEC.07 / 08</span>
       <p class="block__desc">开拓与探索是文明发展轨迹上永恒不变的主题。终末地工业期待与你同行。</p>
     </header>
     <div class="careers" id="jobList"></div>
@@ -179,10 +205,11 @@
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section class="block block--yellow" id="contact">
-    <header class="block__head">
-      <span class="block__no mono">08 / CONTACT</span>
+  <section class="block block--yellow" id="contact" data-sec="SEC.08 / CONTACT">
+    <header class="block__head" data-no="08">
+      <span class="block__no mono"><b>08</b>CONTACT</span>
       <h2>联系我们</h2>
+      <span class="block__meta mono" aria-hidden="true">SEC.08 / 08</span>
     </header>
     <div class="offices" id="offices"></div>
     <a class="community" href="https://discord.gg/Xm66BY5gPT" target="_blank" rel="noopener">

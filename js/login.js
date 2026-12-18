@@ -19,8 +19,11 @@
     ['UTC', new Date().toISOString().slice(11, 19)],
     ['LINK', 'PROTOCOL NETWORK ONLINE']
   ];
-  const renderStatus = () => { $('#authStatus').innerHTML = statusLines().map(([k, v]) => `<li>${k} <b>${v}</b></li>`).join(''); };
-  renderStatus(); setInterval(renderStatus, 1000);
+  // 只渲染一次，之后每秒只更新 UTC 一行，避免状态灯动画被反复重置
+  const ledOf = k => k === 'UTC' ? 'ef-led ef-led--warn' : 'ef-led';
+  $('#authStatus').innerHTML = statusLines().map(([k, v]) => `<li><i class="${ledOf(k)}" aria-hidden="true"></i><span>${k}</span> <b data-k="${k}">${v}</b></li>`).join('');
+  const utcEl = $('#authStatus [data-k="UTC"]');
+  setInterval(() => { utcEl.textContent = statusLines()[2][1]; }, 1000);
 
   /* ---------------- operator lookup ---------------- */
   const norm = s => s.trim().toLowerCase().replace(/\s+/g, '');
@@ -84,8 +87,9 @@
 
   async function authenticate(op) {
     show('viewAuth');
-    const log = $('#authLog'), bar = $('#authBar');
+    const log = $('#authLog'), bar = $('#authBar'), pct = $('#authPct');
     log.innerHTML = '';
+    pct.textContent = '000%';
     const lines = op ? [
       '&gt; CONNECT dijiang.intranet',
       '&gt; HANDSHAKE ............ OK',
@@ -104,6 +108,7 @@
     for (let i = 0; i < lines.length; i++) {
       log.insertAdjacentHTML('beforeend', lines[i] + '<br>');
       bar.style.width = ((i + 1) / lines.length * 100) + '%';
+      pct.textContent = String(Math.round((i + 1) / lines.length * 100)).padStart(3, '0') + '%';
       await sleep(260 + Math.random() * 220);
     }
     await sleep(400);
@@ -133,7 +138,8 @@
     const list = session.mail;
     const unread = list.filter(m => !session.read.has(m.id)).length;
     $('#mailBadge').textContent = unread || '';
-    $('#mailList').innerHTML = list.length ? list.map(m => `
+    $('#mailCount').textContent = String(list.length).padStart(2, '0');
+    $('#mailList').innerHTML = list.length ? '<li class="mail__cols mono" aria-hidden="true"><span>FROM</span><span>SUBJECT</span><span>TIME</span></li>' + list.map(m => `
       <li><button class="mail__item ${session.read.has(m.id) ? '' : 'unread'}" data-id="${m.id}">
         <span class="mail__from">${esc(m.sender)}<small class="mono">${esc(m.from)}</small></span>
         <span class="mail__subj">${esc(m.subject)}</span>
@@ -159,9 +165,11 @@
   });
 
   function renderBriefs(key) {
-    $('#briefList').innerHTML = (T.briefs[key] || []).map(b => `
+    const briefs = T.briefs[key] || [];
+    $('#briefCount').textContent = String(briefs.length).padStart(2, '0');
+    $('#briefList').innerHTML = briefs.map((b, i) => `
       <article class="brief">
-        <header><span class="mono">${b.code}</span><b class="brief__status">${b.status}</b></header>
+        <header><span class="mono"><i class="brief__no" aria-hidden="true">BRIEF ${String(i + 1).padStart(2, '0')}</i>${b.code}</span><b class="brief__status">${b.status}</b></header>
         <h3>${esc(b.title)}</h3>
         <dl><div><dt>地点</dt><dd>${esc(b.loc)}</dd></div><div><dt>优先级</dt><dd class="p-${b.priority}">${b.priority}</dd></div><div><dt>威胁</dt><dd>${esc(b.threat)}</dd></div></dl>
         <ol>${b.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ol>
@@ -176,12 +184,13 @@
   function renderFiles() {
     const lvl = session.level;
     $('#filesHint').textContent = `当前权限 ${T.levelNames[lvl]} · 涂黑部分需要更高权限`;
+    $('#fileCount').textContent = String(T.files.length).padStart(2, '0');
     $('#fileList').innerHTML = T.files.map(f => {
       const locked = lvl < f.min;
       const hidden = (f.body.match(/\[\[(\d)\|/g) || []).filter(x => +x[2] > lvl).length;
       return `<li><button class="file ${locked ? 'locked' : ''}" data-code="${f.code}" ${locked ? 'disabled' : ''}>
         <span class="mono">${f.code}</span><b>${esc(f.title)}</b>
-        <small class="mono">${locked ? `🔒 需要 ${T.levelNames[f.min]}` : hidden ? `${hidden} 处涂黑` : '完整可读'}</small>
+        <small class="mono">${locked ? `<i class="file__lock" aria-hidden="true"></i>需要 ${T.levelNames[f.min]}` : hidden ? `${hidden} 处涂黑` : '完整可读'}</small>
       </button></li>`;
     }).join('');
   }
@@ -209,6 +218,8 @@
     renderBriefs(group);
     renderFiles();
     showTab('overview');
+    $('#dashLv').textContent = 'LV.' + session.level;
+    const taskRow = (t, i, done) => `<li class="${done ? 'done' : ''}"><span class="task__n mono" aria-hidden="true">T-${String(i + 1).padStart(2, '0')}</span><span class="task__t">${t}</span><em class="task__st mono" aria-hidden="true">${done ? 'DONE' : 'OPEN'}</em></li>`;
     if (op) {
       const [group, title] = C.staff[op.n];
       $('#dashAvatar').src = op.avatar;
@@ -218,7 +229,7 @@
       $('#dashTitle').textContent = title;
       $('#dashClearance').textContent = T.levelNames[T.levels[group]];
       $('#dashLoc').textContent = locationOf(op, group, title);
-      $('#dashTasks').innerHTML = tasks[group].map((t, i) => `<li class="${i === 0 ? 'done' : ''}">${t}</li>`).join('');
+      $('#dashTasks').innerHTML = tasks[group].map((t, i) => taskRow(t, i, i === 0)).join('');
     } else {
       $('#dashAvatar').src = 'assets/endfield-industries.svg';
       $('#dashAvatar').alt = '';
@@ -227,9 +238,9 @@
       $('#dashTitle').textContent = '仅可访问公开资料';
       $('#dashClearance').textContent = T.levelNames[0];
       $('#dashLoc').textContent = '外部节点';
-      $('#dashTasks').innerHTML = ['浏览终末地工业公开资料', '查看开放岗位并准备“动机陈述”'].map(t => `<li>${t}</li>`).join('');
+      $('#dashTasks').innerHTML = ['浏览终末地工业公开资料', '查看开放岗位并准备“动机陈述”'].map((t, i) => taskRow(t, i, false)).join('');
     }
-    $('#dashBulletin').innerHTML = C.news.slice(0, 3).map(n => `<li><b>${n.tag}</b>${n.title}</li>`).join('');
+    $('#dashBulletin').innerHTML = C.news.slice(0, 3).map(n => `<li><span class="bul__no mono" aria-hidden="true">${n.no || 'LOG'}</span><b>${n.tag}</b><span class="bul__t">${n.title}</span></li>`).join('');
   }
 
   $('#logoutBtn').addEventListener('click', () => {

@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#121212">
   <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/kit.css">
   <link rel="stylesheet" href="css/corp.css">
   <link rel="stylesheet" href="css/login.css">
 </head>
@@ -20,35 +21,52 @@
 
 <div class="auth__visual">
   <div class="auth__shade"></div>
+  <div class="auth__hud" aria-hidden="true">
+    <i class="auth__hud-frame ef-frame"></i>
+    <i class="auth__hud-ticks ef-ticks"></i>
+    <span class="auth__hud-ghost ef-ghost ef-ghost--dark">07</span>
+    <span class="auth__hud-serial ef-label ef-label--micro">EF-TERM // BUILD 2.07 // NODE 07 // FAN-MADE DEMO</span>
+    <span class="auth__hud-ref ef-label ef-label--micro"><i class="ef-cross"></i>REF EF-T-0207</span>
+  </div>
   <a href="index.html" class="brand brand--light auth__brand">
     <span class="brand__mark"><img src="assets/endfield-industries.svg" alt=""></span>
     <span class="brand__text"><b>终末地工业</b><small>ENDFIELD INDUSTRIES LTD.</small></span>
   </a>
   <div class="auth__copy">
-    <p class="mono eyebrow">DIJIANG INTRANET · v2.07</p>
+    <p class="mono eyebrow"><i class="auth__copy-mark" aria-hidden="true"></i>DIJIANG INTRANET · v2.07</p>
     <h1>道路在背后，<br>空旷的死寂则在身前。</h1>
     <p>请您……行向起点。</p>
   </div>
-  <ul class="auth__status mono" id="authStatus"></ul>
+  <div class="auth__sys">
+    <p class="auth__sys-bar mono" aria-hidden="true"><span>SYS READOUT</span><span>CH 01-04</span></p>
+    <ul class="auth__status mono" id="authStatus"></ul>
+  </div>
 </div>
 
 <main class="auth__panel">
-  <a href="index.html" class="auth__back mono">← 返回官网</a>
+  <div class="auth__top">
+    <a href="index.html" class="auth__back mono">← 返回官网</a>
+    <span class="auth__fan ef-fan">FAN-MADE DEMO · NOT A REAL LOGIN</span>
+  </div>
 
   <!-- ============ LOGIN ============ -->
   <section class="auth__view" id="viewLogin">
-    <p class="mono eyebrow eyebrow--ink">EMPLOYEE TERMINAL</p>
+    <p class="mono eyebrow eyebrow--ink"><i class="auth__idx" aria-hidden="true">T-01</i>EMPLOYEE TERMINAL</p>
     <h2>员工终端登录</h2>
     <p class="auth__hint">请使用你的干员代号与访问密钥登录帝江号内部网络。</p>
 
+    <p class="auth__notice mono"><b class="auth__notice-tag">DEMO</b><span>演示界面 · 输入内容不会被上传或保存，请勿填写任何真实密码。</span></p>
+
     <form class="auth__form" id="loginForm" autocomplete="off" novalidate>
       <label class="field">
-        <span>干员代号</span>
-        <input id="opCode" name="operator" type="text" placeholder="例如：佩丽卡 / Perlica" list="opNames" autocomplete="off" required>
+        <span class="field__label"><i aria-hidden="true">01</i>干员代号<em aria-hidden="true">OPERATOR ID</em></span>
+        <div class="field__wrap field__wrap--plain">
+          <input id="opCode" name="operator" type="text" placeholder="例如：佩丽卡 / Perlica" list="opNames" autocomplete="off" required>
+        </div>
         <datalist id="opNames"></datalist>
       </label>
       <label class="field">
-        <span>访问密钥</span>
+        <span class="field__label"><i aria-hidden="true">02</i>访问密钥<em aria-hidden="true">ACCESS KEY</em></span>
         <div class="field__wrap">
           <input id="opKey" name="key" type="password" placeholder="••••••••" autocomplete="off" required>
           <button type="button" class="field__eye" id="toggleKey" aria-label="显示密钥">显示</button>
@@ -59,36 +77,46 @@
         <button type="button" class="link" id="forgotBtn">忘记密钥？</button>
       </div>
       <p class="auth__error" id="loginError" role="alert"></p>
-      <button class="btn btn--ink auth__submit" type="submit"><span>接入网络</span><i>→</i></button>
+      <button class="btn btn--ink auth__submit" type="submit"><span>接入网络<small aria-hidden="true">CONNECT</small></span><i>→</i></button>
       <button class="auth__guest" type="button" id="guestBtn">以访客身份浏览</button>
     </form>
-
-    <p class="auth__notice mono">演示界面 · 输入内容不会被上传或保存，请勿填写任何真实密码。</p>
   </section>
 
   <!-- ============ HANDSHAKE ============ -->
   <section class="auth__view" id="viewAuth" hidden>
-    <p class="mono eyebrow eyebrow--ink">AUTHENTICATING</p>
+    <p class="mono eyebrow eyebrow--ink"><i class="auth__idx" aria-hidden="true">T-02</i>AUTHENTICATING</p>
     <h2>正在验证身份</h2>
-    <div class="term auth__term" id="authLog"></div>
-    <div class="auth__bar"><i id="authBar"></i></div>
+    <div class="hs">
+      <p class="hs__bar mono" aria-hidden="true"><i class="ef-led ef-led--warn"></i><span>DIJIANG.INTRANET // HANDSHAKE</span><span class="hs__tty">TTY 07</span></p>
+      <div class="term auth__term ef-caret" id="authLog" aria-live="polite"></div>
+    </div>
+    <div class="auth__prog">
+      <p class="auth__prog-meta mono" aria-hidden="true"><span>LINK PROGRESS</span><b id="authPct">000%</b></p>
+      <div class="auth__bar"><i id="authBar"></i></div>
+      <div class="auth__prog-ticks ef-ticks" aria-hidden="true"></div>
+    </div>
   </section>
 
   <!-- ============ DASHBOARD ============ -->
   <section class="auth__view dash" id="viewDash" hidden>
     <div class="dash__head">
       <div class="dash__avatar"><img id="dashAvatar" alt=""></div>
-      <div>
+      <div class="dash__id">
         <p class="mono" id="dashGroup"></p>
         <h2>欢迎回来，<span id="dashName"></span></h2>
         <p class="dash__title" id="dashTitle"></p>
       </div>
+      <div class="dash__plate" aria-hidden="true">
+        <span class="ef-label ef-label--micro">CLEARANCE</span>
+        <b class="ef-display" id="dashLv">LV.0</b>
+        <i class="ef-barcode"></i>
+      </div>
     </div>
     <nav class="dash__tabs" role="tablist" id="dashTabs">
-      <button role="tab" data-tab="overview" class="active">概览</button>
-      <button role="tab" data-tab="mail">邮件 <em id="mailBadge"></em></button>
-      <button role="tab" data-tab="briefs">任务简报</button>
-      <button role="tab" data-tab="files">档案库</button>
+      <button role="tab" data-tab="overview" class="active"><i aria-hidden="true">01</i>概览</button>
+      <button role="tab" data-tab="mail"><i aria-hidden="true">02</i>邮件 <span class="tab__n" id="mailCount"></span><em id="mailBadge"></em></button>
+      <button role="tab" data-tab="briefs"><i aria-hidden="true">03</i>任务简报 <span class="tab__n" id="briefCount"></span></button>
+      <button role="tab" data-tab="files"><i aria-hidden="true">04</i>档案库 <span class="tab__n" id="fileCount"></span></button>
     </nav>
 
     <div class="dash__pane" data-pane="overview">
@@ -98,11 +126,11 @@
         <div class="dash__card"><small class="mono">协议网络</small><b class="ok">● 已连接</b></div>
       </div>
       <div class="dash__section">
-        <h3 class="mono">今日任务 / TASKS</h3>
+        <h3 class="mono"><i aria-hidden="true">SEC.01</i>今日任务 / TASKS</h3>
         <ul class="dash__tasks" id="dashTasks"></ul>
       </div>
       <div class="dash__section">
-        <h3 class="mono">内部通知 / BULLETIN</h3>
+        <h3 class="mono"><i aria-hidden="true">SEC.02</i>内部通知 / BULLETIN</h3>
         <ul class="dash__bulletin" id="dashBulletin"></ul>
       </div>
     </div>
@@ -127,6 +155,8 @@
       <button class="btn btn--ink" id="logoutBtn"><span>断开连接</span><i>⏻</i></button>
     </div>
   </section>
+
+  <p class="auth__foot ef-label ef-label--micro" aria-hidden="true"><span>EF-TERM 2.07 · LOCAL DEMO · NO DATA LEAVES THIS PAGE</span><i class="ef-barcode"></i></p>
 </main>
 
 <div class="modal" id="modal" aria-hidden="true">
